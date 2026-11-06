@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
-import { StatsBar } from "@/components/home/StatsBar";
-import { TopPicks } from "@/components/home/TopPicks";
-import { LocalityBar } from "@/components/home/LocalityBar";
-import { AboutSection } from "@/components/home/AboutSection";
-import { Highlighted } from "@/components/home/Highlighted";
-import { HighDemand } from "@/components/home/HighDemand";
-import { Tieups } from "@/components/home/Tieups";
+import { PromiseSection } from "@/components/home/PromiseSection";
+import { Localities } from "@/components/home/Localities";
+import { FeaturedStack } from "@/components/home/FeaturedStack";
+import { Numbers } from "@/components/home/Numbers";
+import { TrustTimeline } from "@/components/home/TrustTimeline";
+import { Bento } from "@/components/home/Bento";
+import { EmiTeaser } from "@/components/home/EmiTeaser";
+import { Partners } from "@/components/home/Partners";
+import { VisitCta } from "@/components/home/VisitCta";
 import { site } from "@/data/site";
 import { getAllProjects, repoToProject } from "@/lib/repositories/projects";
 import { getAllPartners, repoToPartner } from "@/lib/repositories/partners";
@@ -22,31 +23,40 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [repoProjects, repoPartners] = await Promise.all([
-    getAllProjects(),
-    getAllPartners(),
-  ]);
+  const [repoProjects, repoPartners] = await Promise.all([getAllProjects(), getAllPartners()]);
 
   const allProjects = repoProjects.map(repoToProject);
-  const topPicks = allProjects.filter((p) => p.collection === "topPicks");
-  const highlighted = allProjects.filter((p) => p.collection === "highlighted");
-  const highDemand = allProjects.filter((p) => p.collection === "highDemand");
+  const byCollection = (c: string) => allProjects.filter((p) => p.collection === c);
+
+  const topPicks = byCollection("topPicks");
+  const featured = topPicks.length > 0 ? topPicks : allProjects;
+
+  // Bento: high-demand first, then highlighted, then anything else, with no duplicates.
+  const bentoSeen = new Set<string>();
+  const bento = [...byCollection("highDemand"), ...byCollection("highlighted"), ...allProjects].filter(
+    (p) => !bentoSeen.has(p.id) && bentoSeen.add(p.id),
+  );
 
   const banks = repoPartners.filter((p) => p.category === "bank").map(repoToPartner);
-  const interiorPartners = repoPartners.filter((p) => p.category === "interiors").map(repoToPartner);
+  const interiors = repoPartners.filter((p) => p.category === "interiors").map(repoToPartner);
+
+  const promiseImages = [featured[0]?.images[3], featured[1]?.images[2] ?? featured[0]?.images[5]].filter(
+    (x): x is string => Boolean(x),
+  );
 
   return (
     <>
-      <Header />
       <main>
         <Hero />
-        <StatsBar />
-        <TopPicks projects={topPicks.length > 0 ? topPicks : allProjects} />
-        <LocalityBar projects={allProjects} />
-        <AboutSection />
-        <Highlighted projects={highlighted.length > 0 ? highlighted : allProjects} />
-        <HighDemand projects={highDemand.length > 0 ? highDemand : allProjects} />
-        <Tieups banks={banks} interiorPartners={interiorPartners} />
+        <PromiseSection images={promiseImages} />
+        <Localities projects={allProjects} />
+        <FeaturedStack projects={featured} />
+        <Numbers />
+        <TrustTimeline image={allProjects[2]?.images[0] ?? featured[0]?.images[0]} />
+        <Bento projects={bento} />
+        <EmiTeaser />
+        <Partners banks={banks} interiorPartners={interiors} />
+        <VisitCta />
       </main>
       <Footer />
     </>

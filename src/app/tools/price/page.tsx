@@ -70,7 +70,7 @@ export default async function PriceToolPage() {
           notes={notes}
         >
           <PriceCalculator localities={rates} />
-          <p className="mt-6 text-xs leading-relaxed text-navy-500">
+          <p className="mt-6 px-2 text-xs leading-relaxed text-ink-500">
             Rates cover the {rates.length} localities where {site.name} has
             projects in {site.city}.
           </p>

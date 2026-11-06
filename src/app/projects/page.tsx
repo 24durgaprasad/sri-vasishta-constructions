@@ -7,6 +7,7 @@ import { ProjectGrid } from "@/components/listing/ProjectGrid";
 import { EmptyInventory } from "@/components/listing/EmptyInventory";
 import { FilterSelect } from "@/components/listing/FilterSelect";
 import { ProjectSearchBar } from "@/components/listing/ProjectSearchBar";
+import { ListingToolbar, ResultCount } from "@/components/listing/ListingToolbar";
 import {
   matchesQuery,
   projectsInCategory,
@@ -85,98 +86,104 @@ export default async function ProjectsPage({ searchParams }: SearchParams) {
           }
         />
 
-        <section className="shell py-10 lg:py-14">
-          <Suspense>
-            <ProjectSearchBar initialQuery={query} />
-          </Suspense>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-4">
-            <FilterSelect
-              label="Shortlist"
-              items={[
-                {
-                  label: "Everything",
-                  href: "/projects",
-                  active: !collectionFilter,
-                  params: { collection: undefined },
-                },
-                ...collections.map((item) => ({
-                  label: item.label,
-                  href: "/projects",
-                  active: collectionFilter?.param === item.param,
-                  params: { collection: item.param },
-                })),
-              ]}
-              extraParams={{ locality, category: categoryFilter?.id, q: query || undefined }}
-            />
-
-            <FilterSelect
-              label="Property type"
-              items={[
-                {
-                  label: "All projects",
-                  href: "/projects",
-                  active: !categoryFilter,
-                  params: { category: undefined },
-                },
-                ...propertyCategories.map((item) => ({
-                  label: item.label,
-                  href: "/projects",
-                  active: categoryFilter?.id === item.id,
-                  params: { category: item.id },
-                })),
-              ]}
-              extraParams={{ locality, collection: collectionFilter?.param, q: query || undefined }}
-            />
-
-            <FilterSelect
-              label="Locality"
-              items={[
-                {
-                  label: "All localities",
-                  href: "/projects",
-                  active: !locality,
-                  params: { locality: undefined },
-                },
-                ...Array.from(
-                  new Set(projects.map((project) => project.locality)),
-                )
-                  .sort()
-                  .map((name) => ({
-                    label: name,
+        <section className="bg-white pb-20 pt-8 lg:pb-32 lg:pt-12">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <ListingToolbar className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:items-end">
+              <div className="sm:col-span-3 lg:col-span-1">
+                <Suspense>
+                  <ProjectSearchBar initialQuery={query} />
+                </Suspense>
+              </div>
+              <FilterSelect
+                label="Shortlist"
+                items={[
+                  {
+                    label: "Everything",
                     href: "/projects",
-                    active: locality === name,
-                    params: { locality: name },
+                    active: !collectionFilter,
+                    params: { collection: undefined },
+                  },
+                  ...collections.map((item) => ({
+                    label: item.label,
+                    href: "/projects",
+                    active: collectionFilter?.param === item.param,
+                    params: { collection: item.param },
                   })),
-              ]}
-              extraParams={{
-                category: categoryFilter?.id,
-                collection: collectionFilter?.param,
-                q: query || undefined,
-              }}
-            />
-          </div>
-
-          <div className="mt-8">
-            <p className="mb-4 text-sm text-navy-500" aria-live="polite">
-              {results.length} {results.length === 1 ? "project" : "projects"} found
-              {query ? ` for “${query}”` : ""}
-            </p>
-
-            {results.length > 0 ? (
-              <ProjectGrid projects={results} />
-            ) : (
-              <EmptyInventory
-                title={`No projects match ${[
-                  query ? `“${query}”` : "",
-                  collectionFilter?.label,
-                  categoryFilter?.label,
-                  locality,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}`}
-                body="We rotate inventory through the year. Tell us what you are looking for and our team will share matching options as they open."
+                ]}
+                extraParams={{ locality, category: categoryFilter?.id, q: query || undefined }}
               />
-            )}
+
+              <FilterSelect
+                label="Property type"
+                items={[
+                  {
+                    label: "All projects",
+                    href: "/projects",
+                    active: !categoryFilter,
+                    params: { category: undefined },
+                  },
+                  ...propertyCategories.map((item) => ({
+                    label: item.label,
+                    href: "/projects",
+                    active: categoryFilter?.id === item.id,
+                    params: { category: item.id },
+                  })),
+                ]}
+                extraParams={{ locality, collection: collectionFilter?.param, q: query || undefined }}
+              />
+
+              <FilterSelect
+                label="Locality"
+                items={[
+                  {
+                    label: "All localities",
+                    href: "/projects",
+                    active: !locality,
+                    params: { locality: undefined },
+                  },
+                  ...Array.from(
+                    new Set(projects.map((project) => project.locality)),
+                  )
+                    .sort()
+                    .map((name) => ({
+                      label: name,
+                      href: "/projects",
+                      active: locality === name,
+                      params: { locality: name },
+                    })),
+                ]}
+                extraParams={{
+                  category: categoryFilter?.id,
+                  collection: collectionFilter?.param,
+                  q: query || undefined,
+                }}
+              />
+            </ListingToolbar>
+
+            <div className="mt-10">
+              <div className="mb-6">
+                <ResultCount
+                  count={results.length}
+                  suffix={<> found{query ? ` for “${query}”` : ""}</>}
+                />
+              </div>
+
+              {results.length > 0 ? (
+                <ProjectGrid projects={results} />
+              ) : (
+                <EmptyInventory
+                  title={`No projects match ${[
+                    query ? `“${query}”` : "",
+                    collectionFilter?.label,
+                    categoryFilter?.label,
+                    locality,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}`}
+                  body="We rotate inventory through the year. Tell us what you are looking for and our team will share matching options as they open."
+                />
+              )}
+            </div>
           </div>
         </section>
       </main>

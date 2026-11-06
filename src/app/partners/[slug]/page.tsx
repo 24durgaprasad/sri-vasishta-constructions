@@ -5,6 +5,10 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PillButton } from "@/components/ui/PillButton";
+import { Reveal } from "@/components/motion/Reveal";
+import { cn } from "@/lib/cn";
 import { banks, interiorPartners } from "@/data/partners";
 import type { Partner } from "@/data/types";
 import { site } from "@/data/site";
@@ -133,81 +137,141 @@ export default async function PartnerPage({
           title={page.title}
           description={page.description}
           parent={{ label: "Partners", href: "/partners/banks" }}
-        />
+        >
+          <nav aria-label="Partner categories" className="flex flex-wrap gap-2">
+            {pages.map((item) => {
+              const active = item.slug === page.slug;
+              return (
+                <Link
+                  key={item.slug}
+                  href={`/partners/${item.slug}`}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "inline-flex min-h-11 items-center rounded-full border px-5 py-2 text-sm font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-300",
+                    active
+                      ? "border-bronze-500 bg-bronze-500 text-white"
+                      : "border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white hover:text-ink-900",
+                  )}
+                >
+                  {item.title}
+                </Link>
+              );
+            })}
+          </nav>
+        </PageHero>
 
-        <section className="shell py-10 lg:py-14">
-          <p className="max-w-3xl text-base leading-relaxed text-navy-600">
-            {page.intro}
-          </p>
-
-          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-            {page.benefits.map((benefit) => (
-              <li
-                key={benefit.title}
-                className="rounded-card border border-navy-100 bg-white p-5 shadow-card"
-              >
-                <h2 className="text-base font-semibold text-navy-900">
-                  {benefit.title}
+        <section className="bg-white py-20 lg:py-32">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <Reveal className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+              <div>
+                <Eyebrow>How it works</Eyebrow>
+                <h2 className="mt-5 font-head text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950">
+                  {page.slug === "banks" ? (
+                    <>
+                      One application,
+                      <br />
+                      <span className="text-bronze-500">several offers.</span>
+                    </>
+                  ) : (
+                    <>
+                      Move in to a home,
+                      <br />
+                      <span className="text-bronze-500">not a building site.</span>
+                    </>
+                  )}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-navy-600">
-                  {benefit.body}
-                </p>
-              </li>
-            ))}
-          </ul>
+              </div>
+              <p className="max-w-2xl text-lg leading-relaxed text-ink-700 lg:pt-10">{page.intro}</p>
+            </Reveal>
 
-          <div className="mt-10">
-            <h2 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
-              {page.slug === "banks"
-                ? "Lending partners"
-                : "Interior brands we work with"}
-            </h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Reveal stagger={0.1} y={40} className="mt-14 grid gap-5 sm:grid-cols-3 lg:mt-20">
+              {page.benefits.map((benefit, index) => (
+                <article
+                  key={benefit.title}
+                  className="rounded-[2rem] border border-ink-800/10 bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover"
+                >
+                  <p className="font-head text-sm font-semibold text-bronze-500">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 font-head text-xl font-bold tracking-tight text-ink-950">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-700">{benefit.body}</p>
+                </article>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        <section aria-labelledby="partner-list-heading" className="bg-cream-200 py-20 lg:py-32">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <Reveal>
+              <Eyebrow>{page.slug === "banks" ? "Lending partners" : "Interior partners"}</Eyebrow>
+              <h2
+                id="partner-list-heading"
+                className="mt-5 font-head text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink-950"
+              >
+                {page.slug === "banks" ? (
+                  <>
+                    Banks we <span className="text-bronze-500">file with.</span>
+                  </>
+                ) : (
+                  <>
+                    Interior brands we <span className="text-bronze-500">work with.</span>
+                  </>
+                )}
+              </h2>
+            </Reveal>
+            <Reveal stagger={0.05} y={28} className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {page.partners.map((partner) => (
-                <li
+                <div
                   key={partner.id}
                   id={partner.id}
-                  className="flex scroll-mt-28 items-center gap-4 rounded-card border border-navy-100 bg-white p-5 shadow-card"
+                  className="group flex scroll-mt-28 items-center gap-4 rounded-[2rem] border border-ink-800/10 bg-white p-5 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover target:border-bronze-500 target:ring-4 target:ring-bronze-500/15"
                 >
                   {partner.logoSrc ? (
-                    <span className="grid h-14 w-28 shrink-0 place-items-center rounded-xl border border-navy-100 bg-white p-2">
+                    <span className="grid h-14 w-28 shrink-0 place-items-center rounded-2xl bg-cream-200 p-2 grayscale transition duration-500 group-hover:grayscale-0">
                       <Image
                         src={partner.logoSrc}
                         alt={`${partner.name} logo`}
                         width={96}
                         height={40}
-                        className="h-9 w-auto max-w-[88px] object-contain"
+                        className="h-9 w-auto max-w-[88px] object-contain mix-blend-multiply"
                       />
                     </span>
                   ) : (
-                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-950 text-xs font-bold tracking-wide text-brand-400">
+                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink-900 text-xs font-bold tracking-wide text-glow">
                       {partner.logo}
                     </span>
                   )}
-                  <span className="text-sm font-semibold text-navy-900">
-                    {partner.name}
-                  </span>
-                </li>
+                  <span className="text-sm font-semibold text-ink-900">{partner.name}</span>
+                </div>
               ))}
-            </ul>
+            </Reveal>
           </div>
+        </section>
 
-          <div className="mt-10 rounded-card-lg bg-navy-950 p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-white">{page.ctaTitle}</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy-300">
-              {page.ctaBody}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href={page.ctaHref} className="btn-primary">
-                {page.ctaLabel}
-              </Link>
-              <Link
-                href="/contact"
-                className="btn-outline border-navy-700 bg-transparent text-white hover:border-brand-400 hover:bg-white/5"
-              >
-                Talk to us
-              </Link>
-            </div>
+        <section className="bg-white px-3 py-3 sm:px-5 sm:py-5">
+          <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-16 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-bronze-500/25 blur-3xl"
+            />
+            <Reveal className="relative max-w-3xl">
+              <Eyebrow tone="light">Next step</Eyebrow>
+              <h2 className="mt-5 font-head text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+                {page.ctaTitle}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-cream-300">{page.ctaBody}</p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <PillButton href={page.ctaHref} size="lg">
+                  {page.ctaLabel}
+                </PillButton>
+                <PillButton href="/contact" variant="light" size="lg">
+                  Talk to us
+                </PillButton>
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>

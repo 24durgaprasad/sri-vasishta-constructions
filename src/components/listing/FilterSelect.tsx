@@ -2,6 +2,8 @@
 
 import { useId } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/cn";
 import type { FilterItem } from "./ListingFilters";
 
 const withParams = (href: string, extra: Record<string, string | undefined>) => {
@@ -32,14 +34,17 @@ export function FilterSelect({ items, extraParams = {}, label, variant = "light"
   const selectId = useId();
   const onDark = variant === "onDark";
   const active = items.find((item) => item.active) ?? items[0];
+  // A non-default choice is highlighted in orange so applied filters are obvious.
+  const applied = items.some((item) => item.active) && active !== items[0];
 
   return (
     <div className="min-w-0">
       <label
         htmlFor={selectId}
-        className={`mb-2 block text-xs font-semibold uppercase tracking-wider ${
-          onDark ? "text-navy-300" : "text-navy-500"
-        }`}
+        className={cn(
+          "mb-2 block pl-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em]",
+          onDark ? "text-white/70" : "text-ink-500",
+        )}
       >
         {label.replace(/^Filter by /, "")}
       </label>
@@ -53,34 +58,29 @@ export function FilterSelect({ items, extraParams = {}, label, variant = "light"
             if (!item) return;
             router.push(withParams(item.href, { ...extraParams, ...item.params }));
           }}
-          className={`min-h-11 w-full appearance-none rounded-xl border pr-10 pl-4 text-sm font-medium transition focus:outline-none ${
+          className={cn(
+            "min-h-12 w-full cursor-pointer appearance-none truncate rounded-full border pl-5 pr-12 text-sm font-semibold transition-colors duration-300",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-500",
             onDark
               ? "border-white/25 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 [color-scheme:dark]"
-              : "border-navy-200 bg-white text-navy-800 hover:border-navy-400"
-          }`}
+              : applied
+                ? "border-bronze-500 bg-bronze-500/5 text-bronze-600 hover:bg-bronze-500/10"
+                : "border-ink-800/15 bg-white text-ink-900 hover:border-ink-800/35",
+          )}
         >
           {items.map((item) => (
-            <option key={item.label} value={item.label} className="text-navy-900">
+            <option key={item.label} value={item.label} className="text-ink-900">
               {item.label}
             </option>
           ))}
         </select>
-        <svg
+        <ChevronDown
           aria-hidden="true"
-          viewBox="0 0 20 20"
-          fill="none"
-          className={`pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 ${
-            onDark ? "text-white" : "text-navy-500"
-          }`}
-        >
-          <path
-            d="m5 8 5 5 5-5"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+          className={cn(
+            "pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2",
+            onDark ? "text-white" : applied ? "text-bronze-500" : "text-ink-500",
+          )}
+        />
       </span>
     </div>
   );

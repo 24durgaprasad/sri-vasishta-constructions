@@ -2,6 +2,13 @@
 
 import { useState } from "react";
 import { formatNumber, priceFromLabel } from "@/lib/format";
+import {
+  ToolCard,
+  ToolResult,
+  ToolSlider,
+  toolInputClass,
+  toolLabelClass,
+} from "@/components/tools/ToolParts";
 
 export type RateCard = { name: string; rate: number };
 
@@ -31,20 +38,17 @@ export function PriceCalculator({ localities }: { localities: RateCard[] }) {
   }
 
   return (
-    <div className="grid gap-8 rounded-card-lg border border-navy-100 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-[1fr_1fr]">
-      <div className="space-y-6">
+    <ToolCard>
+      <div className="space-y-4">
         <div>
-          <label
-            htmlFor="price-locality"
-            className="text-sm font-semibold text-navy-800"
-          >
+          <label htmlFor="price-locality" className={toolLabelClass}>
             Locality
           </label>
           <select
             id="price-locality"
             value={locality}
             onChange={(event) => setLocality(event.target.value)}
-            className="mt-2 w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none"
+            className={`${toolInputClass} min-h-12`}
           >
             {localities.map((item) => (
               <option key={item.name} value={item.name}>
@@ -54,81 +58,45 @@ export function PriceCalculator({ localities }: { localities: RateCard[] }) {
           </select>
         </div>
 
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="price-area" className="text-sm font-semibold text-navy-800">
-              Built-up area (sq.ft)
-            </label>
-            <output htmlFor="price-area" className="text-sm font-bold text-navy-900">
-              {formatNumber(area)} sq.ft
-            </output>
-          </div>
-          <input
-            id="price-area"
-            type="range"
-            min={300}
-            max={5000}
-            step={50}
-            value={area}
-            onChange={(event) => setArea(Number(event.target.value))}
-            className="mt-2 w-full accent-brand-600"
-          />
-        </div>
+        <ToolSlider
+          id="price-area"
+          label="Built-up area (sq.ft)"
+          value={area}
+          min={300}
+          max={5000}
+          step={50}
+          display={`${formatNumber(area)} sq.ft`}
+          onChange={setArea}
+        />
 
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="price-discount" className="text-sm font-semibold text-navy-800">
-              Negotiation or discount
-            </label>
-            <output htmlFor="price-discount" className="text-sm font-bold text-navy-900">
-              {negotiation}%
-            </output>
-          </div>
-          <input
-            id="price-discount"
-            type="range"
-            min={0}
-            max={20}
-            step={1}
-            value={negotiation}
-            onChange={(event) => setNegotiation(Number(event.target.value))}
-            className="mt-2 w-full accent-brand-600"
-          />
-        </div>
+        <ToolSlider
+          id="price-discount"
+          label="Negotiation or discount"
+          value={negotiation}
+          min={0}
+          max={20}
+          step={1}
+          display={`${negotiation}%`}
+          onChange={setNegotiation}
+        />
 
-        <p className="text-xs leading-relaxed text-navy-500">
+        <p className="rounded-2xl bg-cream-200 px-4 py-3 text-xs leading-relaxed text-ink-600">
           Rates are the average for {selected?.name} as published on our project
           pages. The average across the {localities.length} localities we track is{" "}
           {inr(average)}/sq.ft.
         </p>
       </div>
 
-      <div className="flex flex-col justify-center rounded-card bg-navy-900 p-6 text-white sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-navy-400">
-          Estimated value
-        </p>
-        <p aria-live="polite" className="mt-1 text-3xl font-bold text-brand-400">
-          {priceFromLabel(value)}
-        </p>
-        <dl className="mt-5 space-y-3 border-t border-navy-700 pt-5 text-sm">
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-navy-300">Rate applied</dt>
-            <dd className="font-semibold">{inr(rate)}/sq.ft</dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-navy-300">Value before discount</dt>
-            <dd className="font-semibold">{priceFromLabel(base)}</dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-navy-300">Exact figure</dt>
-            <dd className="font-semibold">{inr(value)}</dd>
-          </div>
-        </dl>
-        <p className="mt-5 text-xs leading-relaxed text-navy-400">
-          Indicative only. Floor, facing, age and approvals move the actual
-          price; government charges are additional.
-        </p>
-      </div>
-    </div>
+      <ToolResult
+        label="Estimated value"
+        value={priceFromLabel(value)}
+        rows={[
+          { label: "Rate applied", value: `${inr(rate)}/sq.ft` },
+          { label: "Value before discount", value: priceFromLabel(base) },
+          { label: "Exact figure", value: inr(value) },
+        ]}
+        note="Indicative only. Floor, facing, age and approvals move the actual price; government charges are additional."
+      />
+    </ToolCard>
   );
 }

@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Images, MapPin, Phone, ShieldCheck } from "lucide-react";
 import type { Project, ProjectDetail } from "@/data/types";
-import { formatArea, priceRangeLabel, projectHref } from "@/lib/format";
+import { formatArea, priceRangeLabel } from "@/lib/format";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { GalleryLightbox } from "./GalleryLightbox";
+import { ActionLink } from "./ActionLink";
+import { PillButton } from "@/components/ui/PillButton";
 import { FinanceBadges } from "@/components/home/FinanceBadges";
 import { photoLabel } from "@/lib/gallery";
 import { site } from "@/data/site";
@@ -17,194 +21,230 @@ type Props = {
 
 export function ProjectHero({ project, detail }: Props) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const root = useRef<HTMLElement>(null);
   const images = project.images;
+  const thumbs = images.slice(0, 4);
   const extraCount = Math.max(images.length - 4, 0);
   const heroAlt = `${project.name}, ${project.locality}`;
 
   const facts = [
     { label: "Configurations", value: project.bhks.join(", ") },
-    { label: "Price range", value: priceRangeLabel(project.priceMin, project.priceMax) },
     { label: "Sizes", value: `${formatArea(detail.carpetMin)} - ${formatArea(detail.carpetMax)}` },
     { label: "Possession", value: detail.possessionDate },
   ];
 
+  useGSAP(
+    () => {
+      const el = root.current;
+      if (!el) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Slow settle of the photo on load.
+        gsap.fromTo(
+          "[data-hero-img]",
+          { scale: 1.16 },
+          { scale: 1, duration: 2.6, ease: "expo.out" },
+        );
+        // Gentle parallax as the banner scrolls away.
+        gsap.to("[data-hero-par]", {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+        gsap.from("[data-hero-in]", {
+          y: 36,
+          opacity: 0,
+          duration: 1.2,
+          ease: "expo.out",
+          stagger: 0.09,
+          delay: 0.1,
+        });
+        gsap.from("[data-hero-panel]", {
+          y: 56,
+          opacity: 0,
+          duration: 1.4,
+          ease: "expo.out",
+          delay: 0.45,
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
   return (
-    <section className="bg-navy-950 pb-6 pt-18 sm:pb-8">
-      <div className="shell">
-        <nav aria-label="Breadcrumb" className="pt-3">
-          <ol className="flex flex-wrap items-center gap-2 text-xs text-navy-300">
-            <li>
-              <Link
-                href="/"
-                className="flex min-h-11 items-center hover:text-white sm:min-h-0"
-              >
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link
-                href="/projects"
-                className="flex min-h-11 items-center hover:text-white sm:min-h-0"
-              >
-                Projects
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="truncate text-white" aria-current="page">
-              {project.name}
-            </li>
-          </ol>
-        </nav>
-
-        <div className="grid gap-5 py-5 sm:py-6 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-          <div>
-            <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl">
-              {project.name}
-            </h1>
-            <p className="mt-2 text-sm text-navy-300">
-              {detail.developer} &middot; RERA ID {detail.reraId}
-            </p>
-            <p className="mt-3 flex items-center gap-1.5 text-sm text-navy-200">
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4 shrink-0">
-                <path d="M10 18s6-5.5 6-9.5A6 6 0 0 0 4 8.5C4 12.5 10 18 10 18Z" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="10" cy="8.5" r="2" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-              {project.locality}, {project.city}
-            </p>
-
-            <p className="mt-3 text-2xl font-bold text-brand-400">
-              {priceRangeLabel(project.priceMin, project.priceMax)}
-            </p>
-            <p className="mt-1 text-xs text-navy-400">
-              Price excludes maintenance, floor rise, stamp duty, registration and GST.
-            </p>
-            <div className="mt-3">
-              <FinanceBadges tone="hero" />
-            </div>
-
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
-              {facts.map((fact) => (
-                <div key={fact.label} className="border-l-2 border-brand-500/60 pl-3">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-navy-400 sm:text-[0.65rem]">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-white">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-4 flex gap-3">
-              <Link href="#enquiry" className="btn-primary min-h-11 flex-1 sm:flex-none">
-                Contact Developer
-              </Link>
-              <a
-                href={site.phoneHref}
-                className="btn-outline min-h-11 flex-1 sm:flex-none"
-              >
-                Call sales
-              </a>
-            </div>
+    <section ref={root} aria-label={`${project.name} overview`} className="bg-white px-3 pb-2 pt-3 sm:px-5">
+      <div className="relative isolate mx-auto flex min-h-[46rem] max-w-[1600px] flex-col overflow-hidden rounded-[2rem] bg-ink-900 lg:min-h-[min(94svh,58rem)] lg:rounded-[2.75rem]">
+        <div data-hero-par className="absolute inset-x-0 -inset-y-[12%] -z-10 will-change-transform">
+          <div data-hero-img className="absolute inset-0 will-change-transform">
+            <Image
+              src={images[0]}
+              alt={heroAlt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
           </div>
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/95 via-ink-950/45 to-ink-950/50" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink-950/70 via-ink-950/10 to-transparent lg:block" />
 
-          <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-card-lg sm:hidden">
-              <Image
-                src={images[0]}
-                alt={heroAlt}
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover"
-              />
-              {project.badge ? (
-                <span className="absolute left-4 top-4 rounded-full bg-navy-950/85 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
-                  {project.badge}
-                </span>
-              ) : null}
-              <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-navy-900 backdrop-blur-sm">
-                {photoLabel(images[0], 0)}
-              </span>
-              {images.length > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(0)}
-                  className="absolute bottom-3 right-3 inline-flex min-h-11 items-center rounded-full bg-navy-950/80 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-navy-950/95"
+        <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-10 px-6 pb-7 pt-24 sm:px-10 sm:pb-10 lg:pb-12 lg:pt-28">
+          <nav aria-label="Breadcrumb" data-hero-in>
+            <ol className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-white/70">
+              <li>
+                <Link href="/" className="flex min-h-11 items-center transition-colors hover:text-white">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/projects" className="flex min-h-11 items-center transition-colors hover:text-white">
+                  Projects
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="truncate text-white" aria-current="page">
+                {project.name}
+              </li>
+            </ol>
+          </nav>
+
+          <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <div>
+              <ul data-hero-in className="flex flex-wrap items-center gap-2">
+                <li className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink-900 backdrop-blur">
+                  <MapPin className="size-3.5 text-bronze-500" aria-hidden="true" />
+                  {project.locality}, {project.city}
+                </li>
+                <li className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                  <ShieldCheck className="size-3.5 text-glow" aria-hidden="true" />
+                  RERA ID {detail.reraId}
+                </li>
+                {project.badge ? (
+                  <li className="rounded-full bg-bronze-500 px-3.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white">
+                    {project.badge}
+                  </li>
+                ) : null}
+              </ul>
+
+              <h1
+                data-hero-in
+                className="mt-6 text-balance font-head text-[clamp(2.4rem,6.4vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white"
+              >
+                {project.name}
+              </h1>
+              <p data-hero-in className="mt-4 text-base text-white/80 sm:text-lg">
+                By <span className="font-semibold text-white">{detail.developer}</span> in{" "}
+                {project.locality}, {project.city}
+              </p>
+
+              <div data-hero-in className="mt-8 flex flex-wrap items-center gap-3">
+                <PillButton href="#enquiry" size="lg">
+                  Contact Developer
+                </PillButton>
+                <ActionLink
+                  href={site.phoneHref}
+                  variant="glass"
+                  icon={<Phone className="size-4" aria-hidden="true" />}
+                  className="min-h-14 pl-6 pr-2"
                 >
-                  View all {images.length} photos
-                </button>
-              ) : null}
+                  Call sales
+                </ActionLink>
+              </div>
             </div>
 
             <div
-              role="group"
-              aria-label={`${project.name} photos`}
-              className="hidden aspect-[4/3] grid-cols-4 grid-rows-2 gap-2 sm:grid"
+              data-hero-panel
+              className="rounded-[2rem] border border-white/20 bg-ink-950/35 p-4 text-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-5 lg:ml-auto lg:w-full lg:max-w-[34rem]"
             >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(0)}
-                aria-label={`Open photo 1 of ${images.length}`}
-                className="relative col-span-2 row-span-2 overflow-hidden rounded-l-card-lg rounded-r-xl transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Image
-                  src={images[0]}
-                  alt={heroAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
-                {project.badge ? (
-                  <span className="absolute left-4 top-4 rounded-full bg-navy-950/85 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
-                    {project.badge}
-                  </span>
-                ) : null}
-                <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-navy-900 backdrop-blur-sm">
-                  {photoLabel(images[0], 0)}
-                </span>
-              </button>
-              {images.slice(1, 5).map((src, offset) => {
-                const index = offset + 1;
-                const isLast = offset === 3;
-                const showMore = isLast && extraCount > 0;
-                return (
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-white/70">
+                  Gallery
+                </p>
+                {images.length > 1 ? (
                   <button
-                    key={src}
                     type="button"
-                    onClick={() => setLightboxIndex(index)}
-                    aria-label={
-                      showMore
-                        ? `Open gallery, ${extraCount} more photos`
-                        : `Open photo ${index + 1} of ${images.length}`
-                    }
-                    className={`relative overflow-hidden transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                      offset === 1 ? "rounded-tr-card-lg" : ""
-                    } ${offset === 3 ? "rounded-br-card-lg" : ""}`}
+                    onClick={() => setLightboxIndex(0)}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-4 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <Image
-                      src={src}
-                      alt={`${heroAlt} — ${photoLabel(src, index)}`}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 20vw"
-                      className="object-cover"
-                    />
-                    <span className="absolute right-2 top-2 max-w-[70%] truncate rounded-full bg-white/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-navy-900 backdrop-blur-sm">
-                      {photoLabel(src, index)}
-                    </span>
-                    {showMore ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 grid place-items-center bg-navy-950/65 text-lg font-bold text-white"
-                      >
-                        +{extraCount}
-                      </span>
-                    ) : null}
+                    <Images className="size-4" aria-hidden="true" />
+                    View all {images.length} photos
                   </button>
-                );
-              })}
+                ) : null}
+              </div>
+
+              <div
+                role="group"
+                aria-label={`${project.name} photos`}
+                className="mt-3 grid grid-cols-4 gap-2"
+              >
+                {thumbs.map((src, index) => {
+                  const showMore = index === 3 && extraCount > 0;
+                  return (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setLightboxIndex(index)}
+                      aria-label={
+                        showMore
+                          ? `Open gallery, ${extraCount} more photos`
+                          : `Open photo ${index + 1} of ${images.length}`
+                      }
+                      title={photoLabel(src, index)}
+                      className="group relative aspect-[4/3] overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${heroAlt} — ${photoLabel(src, index)}`}
+                        fill
+                        sizes="(max-width: 1024px) 22vw, 9vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                      {showMore ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 grid place-items-center bg-ink-950/60 font-head text-lg font-bold text-white"
+                        >
+                          +{extraCount}
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 border-t border-white/15 pt-5">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-white/70">
+                  Price range
+                </p>
+                <p className="mt-1 font-head text-3xl font-extrabold tracking-tight text-glow sm:text-4xl">
+                  {priceRangeLabel(project.priceMin, project.priceMax)}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+                  Price excludes maintenance, floor rise, stamp duty, registration and GST.
+                </p>
+                <div className="mt-3">
+                  <FinanceBadges tone="hero" />
+                </div>
+              </div>
+
+              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-3">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="min-w-0">
+                    <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-1 text-sm font-semibold text-white">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>

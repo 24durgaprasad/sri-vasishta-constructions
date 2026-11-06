@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { BadgeCheck } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
+import { AboutValues } from "@/components/about/AboutValues";
+import { AboutMilestones } from "@/components/about/AboutMilestones";
+import { AboutFacts } from "@/components/about/AboutFacts";
+import { AboutCta } from "@/components/about/AboutCta";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PillButton } from "@/components/ui/PillButton";
+import { Reveal } from "@/components/motion/Reveal";
 import { localities } from "@/data/localities";
 import { site } from "@/data/site";
 import { getAllProjects } from "@/lib/repositories/projects";
-import { getAllPartners } from "@/lib/repositories/partners";
+import { getAllPartners, type RepoPartner } from "@/lib/repositories/partners";
 
 export const revalidate = 0;
 
@@ -48,6 +57,56 @@ const milestones = [
   },
 ];
 
+function PartnerGrid({
+  title,
+  href,
+  partners,
+}: {
+  title: string;
+  href: string;
+  partners: RepoPartner[];
+}) {
+  if (partners.length === 0) return null;
+  return (
+    <div>
+      <div className="flex items-end justify-between gap-4">
+        <h3 className="font-head text-xl font-bold tracking-tight text-ink-950">{title}</h3>
+        <Link
+          href={href}
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-bronze-600 underline-offset-4 hover:underline"
+        >
+          View all
+        </Link>
+      </div>
+      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+        {partners.map((p) => (
+          <li key={p.id}>
+            <Link
+              href={`${href}#${p.id}`}
+              title={p.name}
+              className="flex h-24 items-center justify-center rounded-3xl border border-ink-800/10 bg-white px-5 opacity-80 grayscale transition-all duration-500 hover:-translate-y-1 hover:opacity-100 hover:shadow-card-hover hover:grayscale-0 focus-visible:opacity-100 focus-visible:grayscale-0"
+            >
+              {p.logoSrc ? (
+                <Image
+                  src={p.logoSrc}
+                  alt={p.name}
+                  width={160}
+                  height={40}
+                  className="h-9 w-auto max-w-[140px] object-contain"
+                />
+              ) : (
+                <span className="text-center text-xs font-semibold uppercase tracking-wide text-ink-700">
+                  {p.name}
+                </span>
+              )}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default async function AboutPage() {
   const [repoProjects, repoPartners] = await Promise.all([
     getAllProjects(),
@@ -58,10 +117,10 @@ export default async function AboutPage() {
   const interiorPartners = repoPartners.filter((p) => p.category === "interiors");
 
   const facts = [
-    { label: "Projects delivered and ongoing", value: `${repoProjects.length}+` },
-    { label: "Localities we build in", value: `${localities.length}+` },
-    { label: "Lending partners", value: `${banks.length}` },
-    { label: "Interior partners", value: `${interiorPartners.length}` },
+    { label: "Projects delivered and ongoing", value: repoProjects.length, suffix: "+" },
+    { label: "Localities we build in", value: localities.length, suffix: "+" },
+    { label: "Lending partners", value: banks.length },
+    { label: "Interior partners", value: interiorPartners.length },
   ];
 
   return (
@@ -74,118 +133,100 @@ export default async function AboutPage() {
           description="A Visakhapatnam builder that grew on referred homes: RERA-approved apartments, villas, plots and commercial spaces, delivered with paperwork in order."
         >
           <div className="flex flex-wrap gap-3">
-            <Link href="/projects" className="btn-primary">
+            <PillButton href="/projects" size="lg">
               See our projects
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-outline border-white/30 bg-transparent text-white hover:border-white/60 hover:bg-white/10"
-            >
+            </PillButton>
+            <PillButton href="/contact" variant="light" size="lg">
               Meet the team
-            </Link>
+            </PillButton>
           </div>
         </PageHero>
 
-        <section className="shell py-10 lg:py-14">
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="rounded-card border border-navy-100 bg-white p-5 shadow-card"
+        <section aria-labelledby="how-we-work" className="bg-white py-20 lg:py-32">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+            <Reveal stagger={0.1} y={36}>
+              <Eyebrow>How we work</Eyebrow>
+              <h2
+                id="how-we-work"
+                className="mt-5 font-head text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950"
               >
-                <dt className="text-xs font-semibold uppercase tracking-wider text-navy-500">
-                  {fact.label}
-                </dt>
-                <dd className="mt-2 text-3xl font-bold text-navy-900">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
-                How we work
+                One team, from approvals
+                <br />
+                <span className="text-bronze-500">to the keys.</span>
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-navy-600">
-                {site.name} is based in {site.address}. Every project listed on
-                this site carries a RERA number and a rate sheet you can ask for
-                before you visit, so the first conversation is about the home
-                rather than the discount.
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-700">
+                {site.name} is based in {site.address}. Every project listed on this site carries a
+                RERA number and a rate sheet you can ask for before you visit, so the first
+                conversation is about the home rather than the discount.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-navy-600">
-                Sales, approvals and construction sit in one team, which is why
-                answers about possession dates and specifications come from the
-                people actually building it. Buyers who need a loan are
-                introduced to our {banks.length} lending partners, and owners who
-                want interiors are connected to {interiorPartners.length} interior
-                brands we work with regularly.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-700">
+                Sales, approvals and construction sit in one team, which is why answers about
+                possession dates and specifications come from the people actually building it.
+                Buyers who need a loan are introduced to our {banks.length} lending partners, and
+                owners who want interiors are connected to {interiorPartners.length} interior brands
+                we work with regularly.
               </p>
+            </Reveal>
 
-              <div className="mt-8 rounded-card-lg bg-navy-950 p-6 sm:p-8">
-                <h2 className="text-lg font-bold text-white">
-                  RERA registered
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-navy-300">
-                  RERA No. {site.rera}. Approval copies, the sanctioned plan and
-                  the development agreement are available at our sales office for
-                  every listed project.
-                </p>
-                <Link href="/contact" className="btn-primary mt-5">
-                  Request documents
-                </Link>
+            <Reveal y={48} delay={0.1}>
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-ink-900">
+                <Image
+                  src="/images/projects/villa-lawn.jpg"
+                  alt="A Sri Vasishta Constructions development in Visakhapatnam"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent" />
+                <div className="absolute inset-x-4 bottom-4 rounded-[1.75rem] bg-white/95 p-5 shadow-card backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6">
+                  <p className="flex items-center gap-2 font-head text-base font-bold text-ink-950">
+                    <BadgeCheck className="size-5 text-bronze-500" aria-hidden="true" />
+                    RERA registered
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-700">
+                    RERA No. {site.rera}. Approval copies, the sanctioned plan and the development
+                    agreement are available at our sales office for every listed project.
+                  </p>
+                  <div className="mt-4">
+                    <PillButton href="/contact" variant="bronze">
+                      Request documents
+                    </PillButton>
+                  </div>
+                </div>
               </div>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
-                What we hold ourselves to
-              </h2>
-              <ul className="mt-6 space-y-4">
-                {values.map((value) => (
-                  <li
-                    key={value.title}
-                    className="rounded-card border border-navy-100 bg-white p-5 shadow-card"
-                  >
-                    <h3 className="text-base font-semibold text-navy-900">
-                      {value.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-navy-600">
-                      {value.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </Reveal>
           </div>
         </section>
 
-        <section className="border-y border-navy-100 bg-navy-50 py-14">
-          <div className="shell">
-            <h2 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
-              The road so far
-            </h2>
-            <ol className="mt-8 grid gap-5 md:grid-cols-3">
-              {milestones.map((milestone) => (
-                <li
-                  key={milestone.period}
-                  className="rounded-card border border-navy-100 bg-white p-6 shadow-card"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-800">
-                    {milestone.period}
-                  </p>
-                  <h3 className="mt-2 text-lg font-semibold text-navy-900">
-                    {milestone.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy-600">
-                    {milestone.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
+        <AboutValues items={values} />
+        <AboutMilestones items={milestones} />
+        <AboutFacts facts={facts} />
+
+        <section aria-labelledby="about-partners" className="bg-white py-20 lg:py-32">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <Reveal className="max-w-3xl">
+              <Eyebrow>Our partners</Eyebrow>
+              <h2
+                id="about-partners"
+                className="mt-5 font-head text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950"
+              >
+                Trusted lenders.
+                <br />
+                <span className="text-bronze-500">Familiar interior brands.</span>
+              </h2>
+            </Reveal>
+            <Reveal y={36} className="mt-12 space-y-12 lg:mt-16 lg:space-y-16">
+              <PartnerGrid title="Home loan partners" href="/partners/banks" partners={banks} />
+              <PartnerGrid
+                title="Interior design partners"
+                href="/partners/interiors"
+                partners={interiorPartners}
+              />
+            </Reveal>
           </div>
         </section>
+
+        <AboutCta />
       </main>
       <Footer />
     </>

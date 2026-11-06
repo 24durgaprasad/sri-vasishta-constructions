@@ -9,6 +9,56 @@ const inr = (value: number): string => `₹${formatNumber(Math.round(value))}`;
 const genericMin = 1000000;
 const genericMax = 30000000;
 
+const RING = 2 * Math.PI * 54;
+
+function SliderField({
+  id,
+  label,
+  display,
+  min,
+  max,
+  step,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  display: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const pct = ((value - min) / (max - min)) * 100;
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <label
+          htmlFor={id}
+          className="text-xs font-semibold uppercase tracking-[0.18em] text-cream-300"
+        >
+          {label}
+        </label>
+        <output htmlFor={id} className="font-head text-lg font-bold text-white">
+          {display}
+        </output>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="emi-range mt-4 w-full"
+        style={{ ["--pct" as string]: `${Math.min(Math.max(pct, 0), 100)}%` }}
+      />
+    </div>
+  );
+}
+
 export function EmiCalculator({ project }: { project?: Project }) {
   const priceMin = project?.priceMin ?? genericMin;
   const priceMax = project?.priceMax ?? genericMax;
@@ -25,99 +75,100 @@ export function EmiCalculator({ project }: { project?: Project }) {
   const loanValue = Math.min(principal, loanMax);
 
   const { emi, totalPayable, totalInterest } = emiFor(principal, rate, tenure);
+  const interestShare = totalPayable > 0 ? totalInterest / totalPayable : 0;
 
   return (
-    <div className="grid gap-5 rounded-card-lg border border-navy-100 bg-white p-5 shadow-card sm:p-6 lg:grid-cols-[1fr_1fr]">
-      <div className="space-y-4">
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="emi-principal" className="text-sm font-semibold text-navy-800">
-              Loan amount
-            </label>
-            <output htmlFor="emi-principal" className="text-sm font-bold text-navy-900">
-              {inr(principal)}
-            </output>
-          </div>
-          <input
+    <div className="overflow-hidden rounded-[2.5rem] bg-ink-800 p-6 text-white sm:p-10 lg:rounded-[3rem] lg:p-14">
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="space-y-8">
+          <SliderField
             id="emi-principal"
-            type="range"
+            label="Loan amount"
+            display={inr(principal)}
             min={500000}
             max={loanMax}
             step={100000}
             value={loanValue}
-            onChange={(event) => setPrincipal(Number(event.target.value))}
-            className="mt-2 w-full accent-brand-600"
+            onChange={setPrincipal}
           />
-        </div>
-
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="emi-rate" className="text-sm font-semibold text-navy-800">
-              Interest rate (p.a.)
-            </label>
-            <output htmlFor="emi-rate" className="text-sm font-bold text-navy-900">
-              {rate.toFixed(1)}%
-            </output>
-          </div>
-          <input
+          <SliderField
             id="emi-rate"
-            type="range"
+            label="Interest rate (p.a.)"
+            display={`${rate.toFixed(1)}%`}
             min={6}
             max={15}
             step={0.1}
             value={rate}
-            onChange={(event) => setRate(Number(event.target.value))}
-            className="mt-2 w-full accent-brand-600"
+            onChange={setRate}
           />
-        </div>
-
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="emi-tenure" className="text-sm font-semibold text-navy-800">
-              Tenure
-            </label>
-            <output htmlFor="emi-tenure" className="text-sm font-bold text-navy-900">
-              {tenure} years
-            </output>
-          </div>
-          <input
+          <SliderField
             id="emi-tenure"
-            type="range"
+            label="Tenure"
+            display={`${tenure} years`}
             min={5}
             max={30}
             step={1}
             value={tenure}
-            onChange={(event) => setTenure(Number(event.target.value))}
-            className="mt-2 w-full accent-brand-600"
+            onChange={setTenure}
           />
+          <p className="text-xs leading-relaxed text-white/60">
+            Indicative only. Actual EMI depends on the lender&apos;s rate, fees and
+            your eligibility.
+          </p>
         </div>
-      </div>
 
-      <div className="flex flex-col justify-center rounded-card bg-navy-900 p-5 text-white sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-navy-400">
-          Monthly EMI
-        </p>
-        <p aria-live="polite" className="mt-1 text-2xl font-bold text-brand-400 sm:text-3xl">
-          {inr(emi)}
-        </p>
-        <dl className="mt-4 space-y-2.5 border-t border-navy-700 pt-4 text-sm">
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-navy-300">Principal</dt>
-            <dd className="font-semibold">{inr(principal)}</dd>
+        <div className="mx-auto w-full max-w-md rounded-[2.5rem] bg-white p-7 text-ink-900 shadow-2xl sm:p-9">
+          <div className="relative mx-auto grid size-52 place-items-center sm:size-60">
+            <svg viewBox="0 0 140 140" className="size-full -rotate-90" aria-hidden="true">
+              <circle cx="70" cy="70" r="54" fill="none" stroke="#f1eee9" strokeWidth="14" />
+              <circle
+                cx="70"
+                cy="70"
+                r="54"
+                fill="none"
+                stroke="#ea580c"
+                strokeWidth="14"
+                strokeLinecap="round"
+                strokeDasharray={`${RING * interestShare} ${RING}`}
+                className="transition-[stroke-dasharray] duration-500 ease-out"
+              />
+            </svg>
+            <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
+              <div>
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink-500">
+                  Monthly EMI
+                </p>
+                <p
+                  aria-live="polite"
+                  className="mt-1 font-head text-3xl font-extrabold tracking-tight sm:text-4xl"
+                >
+                  {inr(emi)}
+                </p>
+                <p className="mt-1.5 text-xs text-ink-600">
+                  {Math.round(interestShare * 100)}% is interest
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-navy-300">Total interest</dt>
-            <dd className="font-semibold">{inr(totalInterest)}</dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-navy-300">Total payable</dt>
-            <dd className="font-semibold">{inr(totalPayable)}</dd>
-          </div>
-        </dl>
-        <p className="mt-4 text-xs leading-relaxed text-navy-400">
-          Indicative only. Actual EMI depends on the lender&apos;s rate, fees and
-          your eligibility.
-        </p>
+
+          <dl className="mt-7 space-y-3 border-t border-ink-800/10 pt-6 text-sm">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-600">Principal</dt>
+              <dd className="font-head font-bold">{inr(principal)}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="flex items-center gap-2 text-ink-600">
+                <span aria-hidden="true" className="size-2 rounded-full bg-bronze-500" />
+                Total interest
+              </dt>
+              <dd className="font-head font-bold text-bronze-600">{inr(totalInterest)}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-600">Total payable</dt>
+              <dd className="font-head font-bold">{inr(totalPayable)}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   );

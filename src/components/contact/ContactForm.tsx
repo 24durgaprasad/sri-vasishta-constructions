@@ -1,6 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CheckCircle2, CircleAlert } from "lucide-react";
+import { PillButton } from "@/components/ui/PillButton";
+
+const labelClass = "block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink-600";
+const fieldClass =
+  "mt-2 w-full rounded-2xl border border-ink-800/15 bg-white px-4 py-3.5 text-sm text-ink-900 transition placeholder:text-ink-400 hover:border-ink-800/30 focus:border-bronze-500 focus:outline-none focus:ring-4 focus:ring-bronze-500/15";
 
 type Props = {
   topic?: "contact" | "rent" | "career";
@@ -69,16 +75,15 @@ export function ContactForm({
 
 
   return (
-    <div className="rounded-card-lg border border-navy-100 bg-white p-6 shadow-card sm:p-8">
-      <h2 className="text-xl font-bold text-navy-900">{title}</h2>
-      <p className="mt-1.5 text-sm leading-relaxed text-navy-600">{description}</p>
+    <div className="rounded-[2rem] border border-ink-800/10 bg-white p-6 shadow-card sm:p-10 lg:rounded-[2.5rem]">
+      <h2 className="font-head text-2xl font-extrabold tracking-[-0.02em] text-ink-950 sm:text-3xl">
+        {title}
+      </h2>
+      <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-700">{description}</p>
 
-      <form className="mt-6 grid gap-4 sm:grid-cols-2" onSubmit={onSubmit}>
+      <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={onSubmit}>
         <div>
-          <label
-            htmlFor={`${topic}-name`}
-            className="block text-xs font-semibold uppercase tracking-wider text-navy-500"
-          >
+          <label htmlFor={`${topic}-name`} className={labelClass}>
             Full name
           </label>
           <input
@@ -87,16 +92,13 @@ export function ContactForm({
             required
             minLength={2}
             autoComplete="name"
-            className="mt-1.5 w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
+            className={fieldClass}
             placeholder="Your name"
           />
         </div>
 
         <div>
-          <label
-            htmlFor={`${topic}-phone`}
-            className="block text-xs font-semibold uppercase tracking-wider text-navy-500"
-          >
+          <label htmlFor={`${topic}-phone`} className={labelClass}>
             Phone
           </label>
           <input
@@ -106,34 +108,28 @@ export function ContactForm({
             required
             autoComplete="tel"
             inputMode="tel"
-            className="mt-1.5 w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
+            className={fieldClass}
             placeholder="+91"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor={`${topic}-email`}
-            className="block text-xs font-semibold uppercase tracking-wider text-navy-500"
-          >
-            Email <span className="normal-case text-navy-400">(optional)</span>
+          <label htmlFor={`${topic}-email`} className={labelClass}>
+            Email <span className="normal-case tracking-normal text-ink-500">(optional)</span>
           </label>
           <input
             id={`${topic}-email`}
             name="email"
             type="email"
             autoComplete="email"
-            className="mt-1.5 w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
+            className={fieldClass}
             placeholder="you@example.com"
           />
         </div>
 
         {includeMessage ? (
           <div className="sm:col-span-2">
-            <label
-              htmlFor={`${topic}-message`}
-              className="block text-xs font-semibold uppercase tracking-wider text-navy-500"
-            >
+            <label htmlFor={`${topic}-message`} className={labelClass}>
               {messageLabel}
             </label>
             <textarea
@@ -144,7 +140,7 @@ export function ContactForm({
               minLength={messageRequired ? 10 : undefined}
               maxLength={1000}
               placeholder={messagePlaceholder}
-              className="mt-1.5 w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
+              className={`${fieldClass} resize-y`}
             />
           </div>
         ) : null}
@@ -161,29 +157,34 @@ export function ContactForm({
         </div>
 
         <div className="sm:col-span-2">
-          <button
+          <PillButton
             type="submit"
+            size="lg"
             disabled={status === "sending"}
-            className="btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full justify-between sm:w-auto sm:justify-start disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "sending" ? "Sending…" : submitLabel}
-          </button>
+          </PillButton>
         </div>
 
         <div aria-live="polite" className="sm:col-span-2">
           {status === "sent" ? (
-            <p className="rounded-xl bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700">
-              Thanks — your message is with our team. We reply within one
-              working day.
+            <p className="flex items-start gap-3 rounded-2xl border border-emerald-600/20 bg-emerald-50 px-4 py-3.5 text-sm font-medium text-emerald-800">
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              <span>
+                Thanks — your message is with our team. We reply within one
+                working day.
+              </span>
             </p>
           ) : null}
           {status === "error" ? (
-            <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700">
-              {error}
+            <p className="flex items-start gap-3 rounded-2xl border border-red-600/20 bg-red-50 px-4 py-3.5 text-sm font-medium text-red-800">
+              <CircleAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              <span>{error}</span>
             </p>
           ) : null}
           {status === "idle" || status === "sending" ? (
-            <p className="text-xs text-navy-500">
+            <p className="text-xs text-ink-500">
               We use your number only to reply about property enquiries.
             </p>
           ) : null}

@@ -1,3 +1,4 @@
+import { MapPin, TrendingDown, TrendingUp } from "lucide-react";
 import type { Project, ProjectDetail } from "@/data/types";
 import { pricePerSqftLabel } from "@/lib/format";
 
@@ -8,47 +9,51 @@ type Props = {
 
 export function LocalityBlock({ project, detail }: Props) {
   const rising = detail.localityPriceTrend >= 0;
+  const TrendIcon = rising ? TrendingUp : TrendingDown;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-start">
-      <div className="rounded-card-lg border border-navy-100 bg-navy-900 p-6 text-white sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-navy-400">
+    <div className="grid gap-5 lg:grid-cols-[1fr_1fr] lg:items-stretch lg:gap-8">
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-ink-800 p-7 text-white sm:p-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-bronze-500/25 blur-3xl"
+        />
+        <p className="relative text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-white/70">
           {project.locality}
         </p>
-        <p className="mt-2 text-3xl font-bold text-brand-400">
+        <p className="relative mt-4 font-head text-[clamp(2.4rem,5vw,3.6rem)] font-extrabold leading-none tracking-[-0.03em] text-glow">
           {pricePerSqftLabel(detail.localityPricePerSqft)}
-          <span className="text-base font-medium text-navy-300"> / sq.ft</span>
+          <span className="ml-1 text-base font-medium tracking-normal text-white/70"> / sq.ft</span>
         </p>
-        <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300">
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4">
-            <path
-              d="M10 16V4m0 0L6 8m4-4 4 4"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <p className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white">
+          <TrendIcon className="size-4 text-glow" aria-hidden="true" />
           {rising ? "+" : ""}
           {detail.localityPriceTrend}% over the last year
         </p>
-        <p className="mt-4 text-sm leading-relaxed text-navy-200">
+        <p className="relative mt-6 max-w-md text-sm leading-relaxed text-white/75">
           Average residential rate in {project.locality}, {project.city}. Rates are
           indicative and vary by building age, floor and exact location within the
           locality.
         </p>
       </div>
 
-      <div className="rounded-card-lg border border-navy-100 bg-white p-6 shadow-card sm:p-8">
-        <h3 className="text-base font-bold text-navy-900">Around this project</h3>
-        <ul className="mt-4 divide-y divide-navy-100">
+      <div className="rounded-[2.5rem] border border-ink-800/10 bg-white p-7 shadow-card sm:p-10">
+        <h3 className="font-head text-xl font-extrabold tracking-[-0.02em] text-ink-950">
+          Around this <span className="text-bronze-500">project</span>
+        </h3>
+        <ul className="mt-5 divide-y divide-ink-800/10">
           {detail.nearby.map((place) => (
             <li
               key={place.name}
-              className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0"
+              className="flex items-center justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
             >
-              <span className="text-sm text-navy-700">{place.name}</span>
-              <span className="shrink-0 text-sm font-semibold text-navy-900">
+              <span className="flex min-w-0 items-center gap-3 text-sm text-ink-800">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-cream-200 text-bronze-500">
+                  <MapPin className="size-3.5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 break-words">{place.name}</span>
+              </span>
+              <span className="shrink-0 rounded-full bg-cream-200 px-3 py-1 text-xs font-semibold text-ink-900">
                 {place.distance}
               </span>
             </li>

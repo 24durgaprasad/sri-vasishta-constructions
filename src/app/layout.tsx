@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Manrope } from "next/font/google";
+import { Playfair_Display, Manrope, Montserrat } from "next/font/google";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
@@ -8,15 +9,18 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-display-google",
   display: "swap",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-sans-google",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-head-google",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -34,10 +38,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${manrope.variable}`}>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${manrope.variable} ${montserrat.variable}`}
+    >
       <body className="font-sans">
         <OrganizationJsonLd />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
         <FloatingActions />
       </body>
     </html>

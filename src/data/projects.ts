@@ -10,6 +10,8 @@ export const projects: Project[] = [
     locality: "Madhurawada",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/towers-park.jpg",
+      "/images/projects/towers-court.jpg",
       img("photo-1600585154340-be6161a56a0c"),
       img("photo-1600607687939-ce8a6c25118c"),
       img("photo-1545324418-cc1a3fa10c00"),
@@ -42,6 +44,8 @@ export const projects: Project[] = [
     locality: "MVP Colony",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-lawn.jpg",
+      "/images/projects/villa-front.jpg",
       img("photo-1600607687939-ce8a6c25118c"),
       img("photo-1600607687920-4e2a09cf159d"),
       img("photo-1613490493576-7fde63acd811"),
@@ -74,6 +78,8 @@ export const projects: Project[] = [
     locality: "Gajuwaka",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/towers-court.jpg",
+      "/images/projects/towers-park.jpg",
       img("photo-1545324418-cc1a3fa10c00"),
       img("photo-1500382017468-9049fed747ef"),
       img("photo-1497366754035-f200968a6e72"),
@@ -105,6 +111,8 @@ export const projects: Project[] = [
     locality: "Yendada",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/hilltop-estate.jpg",
+      "/images/projects/hero.jpg",
       img("photo-1512453979798-5ea266f8880c"),
       img("photo-1600596542815-ffad4c1539a9"),
       img("photo-1600585152220-90363fe7e115"),
@@ -137,6 +145,8 @@ export const projects: Project[] = [
     locality: "Pendurthi",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-entrance.jpg",
+      "/images/projects/villa-front.jpg",
       img("photo-1580587771525-78b9dba3b914"),
       img("photo-1545324418-cc1a3fa10c00"),
       img("photo-1512453979798-5ea266f8880c"),
@@ -168,6 +178,8 @@ export const projects: Project[] = [
     locality: "Madhurawada",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/hero.jpg",
+      "/images/projects/villa-sunset.jpg",
       img("photo-1486406146926-c627a92ad1ab"),
       img("photo-1524230572899-a752b3835840"),
       img("photo-1567496898669-ee935f5f647a"),
@@ -200,6 +212,8 @@ export const projects: Project[] = [
     locality: "Kommadi",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-sunset.jpg",
+      "/images/projects/villa-lawn.jpg",
       img("photo-1600607687920-4e2a09cf159d"),
       img("photo-1441986300917-64674bd600d8"),
       img("photo-1600210492486-724fe5c67fb0"),
@@ -232,6 +246,8 @@ export const projects: Project[] = [
     locality: "Seethammadhara",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-front.jpg",
+      "/images/projects/towers-park.jpg",
       img("photo-1613490493576-7fde63acd811"),
       img("photo-1600566753086-00f18fb6b3ea"),
       img("photo-1600585154340-be6161a56a0c"),
@@ -263,6 +279,8 @@ export const projects: Project[] = [
     locality: "Rushikonda",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/hilltop-estate.jpg",
+      "/images/projects/hero.jpg",
       img("photo-1524230572899-a752b3835840"),
       img("photo-1580587771525-78b9dba3b914"),
       img("photo-1486406146926-c627a92ad1ab"),
@@ -295,6 +313,8 @@ export const projects: Project[] = [
     locality: "Seethammadhara",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/towers-park.jpg",
+      "/images/projects/towers-court.jpg",
       img("photo-1567496898669-ee935f5f647a"),
       img("photo-1560448204-e02f11c3d0e2"),
       img("photo-1500382017468-9049fed747ef"),
@@ -326,6 +346,8 @@ export const projects: Project[] = [
     locality: "NAD Junction",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-lawn.jpg",
+      "/images/projects/hilltop-estate.jpg",
       img("photo-1560448204-e02f11c3d0e2"),
       img("photo-1470071459604-3b5ec3a7fe05"),
       img("photo-1600596542815-ffad4c1539a9"),
@@ -357,6 +379,8 @@ export const projects: Project[] = [
     locality: "Anandapuram",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/hero.jpg",
+      "/images/projects/villa-sunset.jpg",
       img("photo-1500382017468-9049fed747ef"),
       img("photo-1600607687939-ce8a6c25118c"),
       img("photo-1545324418-cc1a3fa10c00"),
@@ -389,6 +413,8 @@ export const projects: Project[] = [
     locality: "Dwaraka Nagar",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/towers-court.jpg",
+      "/images/projects/towers-park.jpg",
       img("photo-1497366754035-f200968a6e72"),
       img("photo-1600607687920-4e2a09cf159d"),
       img("photo-1613490493576-7fde63acd811"),
@@ -421,6 +447,8 @@ export const projects: Project[] = [
     locality: "Duvvada",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/hilltop-estate.jpg",
+      "/images/projects/hero.jpg",
       img("photo-1441986300917-64674bd600d8"),
       img("photo-1500382017468-9049fed747ef"),
       img("photo-1497366754035-f200968a6e72"),
@@ -452,6 +480,8 @@ export const projects: Project[] = [
     locality: "Madhurawada",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-entrance.jpg",
+      "/images/projects/villa-sunset.jpg",
       img("photo-1600210492486-724fe5c67fb0"),
       img("photo-1600585152220-90363fe7e115"),
       img("photo-1600566753086-00f18fb6b3ea"),
@@ -483,6 +513,8 @@ export const projects: Project[] = [
     locality: "Bheemili",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-front.jpg",
+      "/images/projects/villa-lawn.jpg",
       img("photo-1470071459604-3b5ec3a7fe05"),
       img("photo-1512453979798-5ea266f8880c"),
       img("photo-1580587771525-78b9dba3b914"),
@@ -514,6 +546,8 @@ export const projects: Project[] = [
     locality: "Kurmannapalem",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/towers-park.jpg",
+      "/images/projects/towers-court.jpg",
       img("photo-1600596542815-ffad4c1539a9"),
       img("photo-1524230572899-a752b3835840"),
       img("photo-1567496898669-ee935f5f647a"),
@@ -545,6 +579,8 @@ export const projects: Project[] = [
     locality: "Yendada",
     city: "Visakhapatnam",
     images: [
+      "/images/projects/villa-lawn.jpg",
+      "/images/projects/villa-entrance.jpg",
       img("photo-1600585152220-90363fe7e115"),
       img("photo-1441986300917-64674bd600d8"),
       img("photo-1600210492486-724fe5c67fb0"),

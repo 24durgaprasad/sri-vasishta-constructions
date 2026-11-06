@@ -10,6 +10,12 @@ type Props = {
   sizes: string;
 };
 
+const imageClass =
+  "object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110";
+
+const navButton =
+  "absolute top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink-900 opacity-0 shadow-md backdrop-blur transition-all duration-300 hover:bg-bronze-500 hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-500 group-hover:opacity-100 sm:grid";
+
 export function CardCarousel({ images, alt, sizes }: Props) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
   const [selected, setSelected] = useState(0);
@@ -28,15 +34,7 @@ export function CardCarousel({ images, alt, sizes }: Props) {
   }, [emblaApi, onSelect]);
 
   if (images.length < 2) {
-    return (
-      <Image
-        src={images[0]}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className="object-cover transition duration-500 group-hover:scale-105"
-      />
-    );
+    return <Image src={images[0]} alt={alt} fill sizes={sizes} className={imageClass} />;
   }
 
   return (
@@ -61,7 +59,7 @@ export function CardCarousel({ images, alt, sizes }: Props) {
                 alt={index === 0 ? alt : `${alt} — photo ${index + 1}`}
                 fill
                 sizes={sizes}
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className={imageClass}
               />
             </div>
           ))}
@@ -72,26 +70,26 @@ export function CardCarousel({ images, alt, sizes }: Props) {
         type="button"
         aria-label={`Previous photo for ${alt}`}
         onClick={() => emblaApi?.scrollPrev()}
-        className="absolute left-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 place-items-center rounded-full bg-navy-950/60 text-white backdrop-blur-sm transition hover:bg-navy-950/85 sm:grid"
+        className={`${navButton} left-3`}
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4">
-          <path d="m12 5-5 5 5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="m12 5-5 5 5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
       <button
         type="button"
         aria-label={`Next photo for ${alt}`}
         onClick={() => emblaApi?.scrollNext()}
-        className="absolute right-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 place-items-center rounded-full bg-navy-950/60 text-white backdrop-blur-sm transition hover:bg-navy-950/85 sm:grid"
+        className={`${navButton} right-3`}
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4">
-          <path d="m8 5 5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="m8 5 5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-navy-950/70 px-2 py-0.5 text-xs font-semibold text-white sm:text-[0.65rem]"
+        className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-full bg-white/90 px-3 py-1 font-head text-[0.68rem] font-bold text-ink-900 backdrop-blur"
       >
         {selected + 1} / {images.length}
       </span>

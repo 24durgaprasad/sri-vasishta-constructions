@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProjectGrid } from "@/components/listing/ProjectGrid";
 import { EmptyInventory } from "@/components/listing/EmptyInventory";
 import { FilterSelect } from "@/components/listing/FilterSelect";
-import { projectsInCategory, propertyCategories } from "@/lib/catalog";
+import { CategoryTiles } from "@/components/listing/CategoryTiles";
+import { ResultCount } from "@/components/listing/ListingToolbar";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PillButton } from "@/components/ui/PillButton";
+import { Reveal } from "@/components/motion/Reveal";
+import { propertyCategories } from "@/lib/catalog";
 import { localities } from "@/data/localities";
 import { site } from "@/data/site";
 import { getAllProjects, repoToProject } from "@/lib/repositories/projects";
@@ -53,7 +58,7 @@ export default async function PropertiesPage({ searchParams }: SearchParams) {
               : "Start with the kind of home or investment you want, then narrow it down by locality."
           }
         >
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+          <div className="grid max-w-2xl gap-3 sm:grid-cols-2 sm:gap-4">
             <FilterSelect
               variant="onDark"
               label="Filter by property type"
@@ -90,63 +95,46 @@ export default async function PropertiesPage({ searchParams }: SearchParams) {
         </PageHero>
 
         {locality ? (
-          <section className="shell py-10 lg:py-14">
-            <p className="mb-4 text-sm text-navy-500" aria-live="polite">
-              {results.length} {results.length === 1 ? "project" : "projects"} in{" "}
-              {locality}
-            </p>
-            {results.length > 0 ? (
-              <ProjectGrid projects={results} />
-            ) : (
-              <EmptyInventory
-                title={`Nothing listed in ${locality} right now`}
-                body="Share your budget and requirement and our team will alert you when inventory opens in this locality."
-              />
-            )}
+          <section className="bg-white pb-20 pt-10 lg:pb-32 lg:pt-14">
+            <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+              <div className="mb-6">
+                <ResultCount
+                  count={results.length}
+                  suffix={
+                    <>
+                      {" "}in {locality}
+                    </>
+                  }
+                />
+              </div>
+              {results.length > 0 ? (
+                <ProjectGrid projects={results} />
+              ) : (
+                <EmptyInventory
+                  title={`Nothing listed in ${locality} right now`}
+                  body="Share your budget and requirement and our team will alert you when inventory opens in this locality."
+                />
+              )}
+            </div>
           </section>
         ) : (
-          <section className="shell py-10 lg:py-14">
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {propertyCategories.map((category) => {
-                const count = projectsInCategory(category.id).length;
+          <section className="bg-white py-20 lg:py-32">
+            <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+              <Reveal className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                  <Eyebrow>Property types</Eyebrow>
+                  <h2 className="mt-5 font-head text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950">
+                    Start with the kind
+                    <br />
+                    <span className="text-bronze-500">of home you want.</span>
+                  </h2>
+                </div>
+                <PillButton href="/projects" variant="outline">
+                  All projects
+                </PillButton>
+              </Reveal>
 
-                return (
-                  <Link
-                    key={category.id}
-                    href={category.href}
-                    className="group flex flex-col justify-between rounded-card border border-navy-100 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-card-hover"
-                  >
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-brand-800">
-                        {count} {count === 1 ? "project" : "projects"}
-                      </p>
-                      <h2 className="mt-2 text-xl font-bold text-navy-900 group-hover:text-brand-700">
-                        {category.label}
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-navy-600">
-                        {category.description}
-                      </p>
-                    </div>
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 transition group-hover:text-brand-600">
-                      View {category.label.toLowerCase()}
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        className="size-4 transition-transform group-hover:translate-x-0.5"
-                      >
-                        <path
-                          d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5"
-                          stroke="currentColor"
-                          strokeWidth="1.75"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  </Link>
-                );
-              })}
+              <CategoryTiles categories={propertyCategories} />
             </div>
           </section>
         )}

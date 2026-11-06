@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cn } from "@/lib/cn";
 
 export type FilterItem = {
   label: string;
@@ -39,11 +40,13 @@ export function ListingFilters({ items, extraParams = {}, label }: Props) {
             key={item.label}
             href={href}
             aria-current={item.active ? "true" : undefined}
-            className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition sm:min-h-0 ${
+            className={cn(
+              "inline-flex min-h-11 items-center rounded-full border px-5 py-2 text-sm font-semibold transition-colors duration-300",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-500",
               item.active
-                ? "border-navy-900 bg-navy-900 text-white"
-                : "border-navy-200 bg-white text-navy-700 hover:border-navy-400 hover:text-navy-900"
-            }`}
+                ? "border-bronze-500 bg-bronze-500 text-white"
+                : "border-ink-800/15 bg-white text-ink-700 hover:border-ink-800/35 hover:text-ink-900",
+            )}
           >
             {item.label}
           </Link>

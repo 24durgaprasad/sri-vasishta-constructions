@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
+import { LegalDocument } from "@/components/about/LegalDocument";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -56,33 +56,10 @@ export default function PrivacyPage() {
           description={`Last updated October 2026. This policy covers ${site.name}'s website.`}
         />
 
-        <section className="shell py-10 lg:py-14">
-          <div className="max-w-3xl space-y-8">
-            {sections.map((section) => (
-              <div key={section.title}>
-                <h2 className="text-lg font-bold text-navy-900">
-                  {section.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-navy-600 sm:text-base">
-                  {section.body}
-                </p>
-              </div>
-            ))}
-
-            <div className="rounded-card-lg border border-navy-100 bg-navy-50 p-6">
-              <p className="text-sm text-navy-700">
-                Also read our{" "}
-                <Link
-                  href="/legal/terms"
-                  className="font-semibold text-brand-700 hover:underline"
-                >
-                  Terms of Use
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </section>
+        <LegalDocument
+          sections={sections}
+          related={{ lead: "Also read our", label: "Terms of Use", href: "/legal/terms" }}
+        />
       </main>
       <Footer />
     </>

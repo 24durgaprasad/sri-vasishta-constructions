@@ -6,6 +6,10 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ProjectGrid } from "@/components/listing/ProjectGrid";
 import { EmptyInventory } from "@/components/listing/EmptyInventory";
 import { FilterSelect } from "@/components/listing/FilterSelect";
+import { ResultCount } from "@/components/listing/ListingToolbar";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PillButton } from "@/components/ui/PillButton";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   categoryMeta,
   projectsInCategory,
@@ -61,33 +65,48 @@ export default async function PropertyTypePage({ params }: Params) {
           description={meta.description}
           parent={{ label: "Properties", href: "/properties" }}
         >
-          <FilterSelect
-            variant="onDark"
-            label="Switch property type"
-            items={propertyCategories.map((item) => ({
-              label: item.label,
-              href: item.href,
-              active: item.id === meta.id,
-            }))}
-          />
+          <div className="max-w-sm">
+            <FilterSelect
+              variant="onDark"
+              label="Switch property type"
+              items={propertyCategories.map((item) => ({
+                label: item.label,
+                href: item.href,
+                active: item.id === meta.id,
+              }))}
+            />
+          </div>
         </PageHero>
 
-        <section className="shell py-10 lg:py-14">
-          {results.length > 0 ? (
-            <>
-              <p className="mb-4 text-sm text-navy-500" aria-live="polite">
-                {results.length} {results.length === 1 ? "project" : "projects"}{" "}
-                available
-              </p>
-              <ProjectGrid projects={results} />
-            </>
-          ) : (
-            <EmptyInventory
-              title={`No ${meta.label.toLowerCase()} listed right now`}
-              body={`We do not have ${meta.label.toLowerCase()} inventory open at the moment. Register your interest and our team will call you as soon as something matching is released.`}
-              primaryLabel="Register your interest"
-            />
-          )}
+        <section className="bg-white pb-20 pt-10 lg:pb-32 lg:pt-14">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            {results.length > 0 ? (
+              <>
+                <Reveal className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <Eyebrow>{meta.label}</Eyebrow>
+                    <h2 className="mt-4 font-head text-[clamp(1.8rem,3.6vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950">
+                      Explore our{" "}
+                      <span className="text-bronze-500">{meta.label.toLowerCase()}.</span>
+                    </h2>
+                  </div>
+                  <ResultCount count={results.length} suffix={<> available</>} />
+                </Reveal>
+                <ProjectGrid projects={results} />
+                <div className="mt-14 flex justify-center">
+                  <PillButton href="/properties" variant="outline">
+                    All property types
+                  </PillButton>
+                </div>
+              </>
+            ) : (
+              <EmptyInventory
+                title={`No ${meta.label.toLowerCase()} listed right now`}
+                body={`We do not have ${meta.label.toLowerCase()} inventory open at the moment. Register your interest and our team will call you as soon as something matching is released.`}
+                primaryLabel="Register your interest"
+              />
+            )}
+          </div>
         </section>
       </main>
       <Footer />

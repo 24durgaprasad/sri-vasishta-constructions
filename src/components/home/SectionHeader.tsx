@@ -1,57 +1,63 @@
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PillButton } from "@/components/ui/PillButton";
+
 type SectionHeaderProps = {
   eyebrow?: string;
+  /** Heading. When `accent` is omitted, the last word is highlighted in orange. */
   title: string;
+  /** Optional second phrase rendered in the orange accent colour. */
+  accent?: string;
   description?: string;
   actionLabel?: string;
   actionHref?: string;
   id?: string;
 };
 
+function splitTitle(title: string, accent?: string) {
+  if (accent) return { lead: title, tail: accent };
+  const words = title.trim().split(/\s+/);
+  if (words.length < 2) return { lead: title, tail: "" };
+  return { lead: words.slice(0, -1).join(" "), tail: words[words.length - 1] };
+}
+
 export function SectionHeader({
   eyebrow,
   title,
+  accent,
   description,
   actionLabel,
   actionHref = "/projects",
   id,
 }: SectionHeaderProps) {
+  const { lead, tail } = splitTitle(title, accent);
+
   return (
-    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="max-w-2xl">
-        {eyebrow ? (
-          <p className="eyebrow mb-2 text-brand-500">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h2 id={id} className="display-lg text-navy-950">
-          {title}
+    <div className="mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-3xl">
+        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+        <h2
+          id={id}
+          className="mt-5 font-head text-[clamp(1.9rem,4vw,3.3rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink-950"
+        >
+          {lead}
+          {tail ? (
+            <>
+              {" "}
+              <span className="text-bronze-500">{tail}</span>
+            </>
+          ) : null}
         </h2>
         {description ? (
-          <p className="mt-3 text-base leading-relaxed text-navy-500">{description}</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+            {description}
+          </p>
         ) : null}
       </div>
 
       {actionLabel ? (
-        <a
-          href={actionHref}
-          className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-navy-800 transition hover:text-brand-600"
-        >
+        <PillButton href={actionHref} variant="outline" className="shrink-0 self-start lg:self-auto">
           {actionLabel}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            fill="none"
-            className="size-4 transition-transform group-hover:translate-x-0.5"
-          >
-            <path
-              d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
+        </PillButton>
       ) : null}
     </div>
   );

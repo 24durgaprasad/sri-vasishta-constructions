@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Phone } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { SectionHeader } from "@/components/home/SectionHeader";
+import { ProjectSection } from "@/components/project/ProjectSection";
+import { HighlightsGrid } from "@/components/project/HighlightsGrid";
 import { ProjectHero } from "@/components/project/ProjectHero";
 import { AnchorNav, type AnchorSection } from "@/components/project/AnchorNav";
 import { KeyFacts } from "@/components/project/KeyFacts";
@@ -102,6 +103,12 @@ export default async function ProjectPage({ params }: Params) {
         )
   ).slice(0, 3);
 
+  // Alternate white / soft section backgrounds in render order, whatever
+  // optional sections are present.
+  let sectionIndex = 0;
+  const nextTone = (): "white" | "soft" =>
+    sectionIndex++ % 2 === 0 ? "white" : "soft";
+
   return (
     <>
       <Header forceSolid />
@@ -109,242 +116,208 @@ export default async function ProjectPage({ params }: Params) {
         <ProjectHero project={project} detail={detail} />
         <AnchorNav sections={navSections} />
 
-        <section id="overview" className="shell scroll-mt-28 py-8 sm:py-10">
-          <SectionHeader
-            eyebrow="Overview"
-            title={`More about ${project.name}`}
-          />
-          <p className="max-w-3xl text-base leading-relaxed text-navy-600">
-            {detail.about}
-          </p>
-          <div className="mt-6">
+        <ProjectSection
+          id="overview"
+          tone={nextTone()}
+          eyebrow="Overview"
+          title="More about"
+          accent={project.name}
+        >
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-16">
+            <p className="text-lg leading-relaxed text-ink-700 sm:text-xl">
+              {detail.about}
+            </p>
             <KeyFacts project={project} detail={detail} />
           </div>
-        </section>
+        </ProjectSection>
 
         {hasGallery ? (
-          <section id="photos" className="shell scroll-mt-28 py-8 sm:py-10">
-            <SectionHeader
-              eyebrow="Photos"
-              title={`${project.name} photos`}
-            />
+          <ProjectSection
+            id="photos"
+            tone={nextTone()}
+            eyebrow="Photos"
+            title={project.name}
+            accent="photos"
+          >
             <PhotoGallery
               projectName={project.name}
               locality={project.locality}
               images={detail.gallery ?? []}
             />
-          </section>
+          </ProjectSection>
         ) : null}
 
-        <section id="highlights" className="scroll-mt-28 border-y border-navy-100 bg-navy-50 py-8 sm:py-10">
-          <div className="shell">
-            <SectionHeader eyebrow="Highlights" title="What sets it apart" />
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {detail.highlights.slice(0, 4).map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-card border border-navy-100 bg-white p-4 shadow-card"
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    className="mt-0.5 size-5 shrink-0 text-brand-500"
-                  >
-                    <path
-                      d="M10 2.5 12 7l4.5.5-3.25 3.25.9 4.75L10 13.25 5.85 15.5l.9-4.75L3.5 7.5 8 7l2-4.5Z"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span className="text-sm text-navy-800">{item}</span>
-                </li>
-              ))}
-            </ul>
-            {detail.highlights.length > 4 ? (
-              <details className="group mt-3">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-navy-200 bg-white px-5 py-2.5 text-sm font-semibold text-navy-800 transition hover:border-navy-300 [&::-webkit-details-marker]:hidden">
-                  <span className="group-open:hidden">
-                    Show all {detail.highlights.length} highlights
-                  </span>
-                  <span className="hidden group-open:inline">Show fewer</span>
-                </summary>
-                <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {detail.highlights.slice(4).map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 rounded-card border border-navy-100 bg-white p-4 shadow-card"
-                    >
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        className="mt-0.5 size-5 shrink-0 text-brand-500"
-                      >
-                        <path
-                          d="M10 2.5 12 7l4.5.5-3.25 3.25.9 4.75L10 13.25 5.85 15.5l.9-4.75L3.5 7.5 8 7l2-4.5Z"
-                          stroke="currentColor"
-                          strokeWidth="1.4"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span className="text-sm text-navy-800">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ) : null}
-          </div>
-        </section>
-
-        <section id="configurations" className="shell scroll-mt-28 py-8 sm:py-10">
-          <SectionHeader
-            eyebrow="Price & Configuration"
-            title="Available configurations"
-          />
-          <PriceTable configurations={detail.configurations} />
-        </section>
-
-        <section
-          id="floor-plans"
-          className="scroll-mt-28 border-y border-navy-100 bg-navy-50 py-8 sm:py-10"
+        <ProjectSection
+          id="highlights"
+          tone={nextTone()}
+          eyebrow="Highlights"
+          title="What sets it"
+          accent="apart."
         >
-          <div className="shell">
-            <SectionHeader
-              eyebrow="Floor Plans"
-              title="Indicative layout for each configuration"
-              description="Schematic room layouts derived from configuration and typical proportions. Select a configuration to change the plan."
-            />
-            <FloorPlanExplorer floorPlans={detail.floorPlans} />
-          </div>
-        </section>
+          <HighlightsGrid items={detail.highlights} />
+        </ProjectSection>
+
+        <ProjectSection
+          id="configurations"
+          tone={nextTone()}
+          eyebrow="Price & Configuration"
+          title="Available"
+          accent="configurations"
+        >
+          <PriceTable configurations={detail.configurations} />
+        </ProjectSection>
+
+        <ProjectSection
+          id="floor-plans"
+          tone={nextTone()}
+          eyebrow="Floor Plans"
+          title="Indicative layout for"
+          accent="each configuration"
+          description="Schematic room layouts derived from configuration and typical proportions. Select a configuration to change the plan."
+        >
+          <FloorPlanExplorer floorPlans={detail.floorPlans} />
+        </ProjectSection>
 
         {hasSpecs ? (
-          <section id="specifications" className="shell scroll-mt-28 py-8 sm:py-10">
-            <SectionHeader
-              eyebrow="Specifications"
-              title={`${project.name} specifications`}
-              description="Materials and finishes used across the home."
-            />
+          <ProjectSection
+            id="specifications"
+            tone={nextTone()}
+            eyebrow="Specifications"
+            title={project.name}
+            accent="specifications"
+            description="Materials and finishes used across the home."
+          >
             <SpecsAccordion groups={detail.specifications ?? []} />
-          </section>
+          </ProjectSection>
         ) : null}
 
-        <section id="amenities" className="shell scroll-mt-28 py-8 sm:py-10">
-          <SectionHeader
-            eyebrow="Amenities"
-            title={`Amenities at ${project.name}`}
-          />
-          <AmenityGrid amenities={detail.amenities} />
-        </section>
-
-        <section
-          id="locality"
-          className="scroll-mt-28 border-y border-navy-100 bg-navy-50 py-8 sm:py-10"
+        <ProjectSection
+          id="amenities"
+          tone={nextTone()}
+          eyebrow="Amenities"
+          title="Amenities at"
+          accent={project.name}
         >
-          <div className="shell">
-            <SectionHeader
-              eyebrow="Locality"
-              title={`${project.locality} rates and connectivity`}
-            />
-            <LocalityBlock project={project} detail={detail} />
-          </div>
-        </section>
+          <AmenityGrid amenities={detail.amenities} />
+        </ProjectSection>
+
+        <ProjectSection
+          id="locality"
+          tone={nextTone()}
+          eyebrow="Locality"
+          title={project.locality}
+          accent="rates and connectivity"
+        >
+          <LocalityBlock project={project} detail={detail} />
+        </ProjectSection>
 
         {hasRatings ? (
-          <section
+          <ProjectSection
             id="ratings"
-            className="scroll-mt-28 border-y border-navy-100 bg-navy-50 py-8 sm:py-10"
+            tone={nextTone()}
+            eyebrow="Ratings & Reviews"
+            title={project.name}
+            accent="ratings and reviews"
           >
-            <div className="shell">
-              <SectionHeader
-                eyebrow="Ratings & Reviews"
-                title={`${project.name} ratings and reviews`}
-              />
-              <RatingsReviews
-                projectName={project.name}
-                locality={project.locality}
-                ratings={detail.ratings}
-                reviews={detail.reviews}
-              />
-            </div>
-          </section>
+            <RatingsReviews
+              projectName={project.name}
+              locality={project.locality}
+              ratings={detail.ratings}
+              reviews={detail.reviews}
+            />
+          </ProjectSection>
         ) : null}
 
         {hasBrochure ? (
-          <section id="brochure" className="shell scroll-mt-28 py-8 sm:py-10">
-            <SectionHeader
-              eyebrow="Brochure"
-              title={`${project.name} official brochure`}
-            />
+          <ProjectSection
+            id="brochure"
+            tone={nextTone()}
+            eyebrow="Brochure"
+            title={project.name}
+            accent="official brochure"
+          >
             <BrochureCard
               projectName={project.name}
               brochureUrl={detail.brochureUrl}
               brochurePreview={detail.brochurePreview}
             />
-          </section>
+          </ProjectSection>
         ) : null}
 
-        <section id="calculator" className="shell scroll-mt-28 py-8 sm:py-10">
-          <SectionHeader
-            eyebrow="Calculator"
-            title="Home loan EMI calculator"
-            description="Adjust the loan amount, interest rate and tenure to estimate your monthly EMI."
-          />
+        <ProjectSection
+          id="calculator"
+          tone={nextTone()}
+          eyebrow="Calculator"
+          title="Home loan"
+          accent="EMI calculator"
+          description="Adjust the loan amount, interest rate and tenure to estimate your monthly EMI."
+        >
           <EmiCalculator project={project} />
-        </section>
+        </ProjectSection>
 
-        <section id="qa" className="shell scroll-mt-28 py-8 sm:py-10">
-          <SectionHeader
-            eyebrow="Q&A"
-            title={`Questions about ${project.name}`}
-          />
+        <ProjectSection
+          id="qa"
+          tone={nextTone()}
+          eyebrow="Q&A"
+          title="Questions about"
+          accent={project.name}
+        >
           <QaSection project={project} items={detail.qa} />
-        </section>
+        </ProjectSection>
 
-        <section id="faq" className="shell scroll-mt-28 py-8 sm:py-10">
-          <SectionHeader
-            eyebrow="FAQs"
-            title="Frequently asked questions"
-          />
+        <ProjectSection
+          id="faq"
+          tone={nextTone()}
+          eyebrow="FAQs"
+          title="Frequently asked"
+          accent="questions"
+        >
           <FaqList items={detail.faq} />
-        </section>
+        </ProjectSection>
 
         <section
           id="enquiry"
-          className="shell scroll-mt-28 pb-12 pt-0 sm:pb-14"
+          aria-labelledby="enquiry-heading"
+          className="scroll-mt-36 bg-white px-3 pb-6 pt-6 sm:px-5 lg:pt-10"
         >
           <EnquiryForm project={project} />
         </section>
 
         {nearby.length > 0 ? (
-          <section className="border-t border-navy-100 bg-navy-50 py-8 sm:py-10">
-            <div className="shell mb-5">
-              <SectionHeader
-                eyebrow="More projects"
-                title={
-                  sameLocality.length > 0
-                    ? `Also available in ${project.locality}`
-                    : `More projects in ${project.city}`
-                }
-              />
-            </div>
+          <ProjectSection
+            id="more-projects"
+            tone="soft"
+            eyebrow="More projects"
+            title={
+              sameLocality.length > 0
+                ? "Also available in"
+                : "More projects in"
+            }
+            accent={sameLocality.length > 0 ? project.locality : project.city}
+          >
             <NearbyProjects projects={nearby} />
-          </section>
+          </ProjectSection>
         ) : null}
       </main>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-100 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md lg:hidden">
-        <div className="flex gap-2.5">
-          <a href={site.phoneHref} className="btn-outline min-h-11 flex-1">
+
+      <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-full border border-ink-800/10 bg-white/90 p-1.5 shadow-[0_16px_50px_-12px_rgba(28,25,23,0.35)] backdrop-blur-xl lg:hidden">
+        <div className="flex gap-1.5">
+          <a
+            href={site.phoneHref}
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-ink-800/15 bg-white text-sm font-semibold text-ink-900 transition-colors hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-500"
+          >
+            <Phone className="size-4 text-bronze-500" aria-hidden="true" />
             Call sales
           </a>
-          <a href="#enquiry" className="btn-primary min-h-11 flex-1">
+          <a
+            href="#enquiry"
+            className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-bronze-500 text-sm font-semibold text-white transition-colors hover:bg-bronze-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-500"
+          >
             Contact Developer
           </a>
         </div>
       </div>
-      <div className="h-20 lg:hidden" aria-hidden="true" />
+      <div className="h-24 lg:hidden" aria-hidden="true" />
       <Footer />
     </>
   );

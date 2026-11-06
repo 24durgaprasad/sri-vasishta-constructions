@@ -5,6 +5,11 @@ import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProjectGrid } from "@/components/listing/ProjectGrid";
 import { EmptyInventory } from "@/components/listing/EmptyInventory";
+import { ListingFilters } from "@/components/listing/ListingFilters";
+import { ListingToolbar, ResultCount } from "@/components/listing/ListingToolbar";
+import { PillButton } from "@/components/ui/PillButton";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   isSearchIntent,
   intentLabel,
@@ -52,6 +57,8 @@ export default async function SearchPage({ searchParams }: SearchParams) {
     ...chips,
   ].join(" · ");
 
+  const intentOptions = Object.entries(intentLabel);
+
   const clearHref = `/search?intent=${intent}${query ? `&q=${encodeURIComponent(query)}` : ""}`;
 
   return (
@@ -71,51 +78,79 @@ export default async function SearchPage({ searchParams }: SearchParams) {
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm"
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm"
               >
                 {chip}
               </span>
             ))}
             <Link
               href="/search"
-              className="min-h-11 rounded-full border border-white/40 px-3.5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10 sm:min-h-0 sm:py-1.5 sm:text-xs"
+              className="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-ink-900 transition-colors duration-300 hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-300 sm:min-h-0 sm:py-2 sm:text-xs"
             >
               Clear search
             </Link>
           </div>
         </PageHero>
 
-        <section className="shell py-10 lg:py-14">
-          {intent === "rent" ? (
-            <div className="rounded-card-lg border border-navy-100 bg-navy-50 p-6 sm:p-8">
-              <h2 className="text-xl font-bold text-navy-900">
-                Rental inventory is shared directly
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy-600">
-                Rental homes, floors and commercial spaces turn over quickly, so
-                we send them to people who ask rather than publishing them here.
-                Tell us your locality, budget and configuration and our team
-                replies with shortlists the same working day.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/rent" className="btn-primary">
-                  Share your requirement
-                </Link>
-                <Link href="/buy" className="btn-outline">
-                  Or browse homes for sale
-                </Link>
-              </div>
+        <section className="bg-white pb-20 pt-8 lg:pb-32 lg:pt-12">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <ListingToolbar>
+              <ListingFilters
+                label="Search intent"
+                items={intentOptions.map(([id, text]) => ({
+                  label: text,
+                  href: `/search?intent=${id}${query ? `&q=${encodeURIComponent(query)}` : ""}`,
+                  active: id === intent,
+                }))}
+              />
+            </ListingToolbar>
+
+            <div className="mt-10">
+              {intent === "rent" ? (
+                <Reveal y={32}>
+                  <div className="rounded-[2.5rem] border border-ink-800/10 bg-cream-200 p-8 sm:p-12">
+                    <Eyebrow>Rentals</Eyebrow>
+                    <h2 className="mt-5 max-w-2xl font-head text-[clamp(1.8rem,3.4vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink-950">
+                      Rental inventory is
+                      <br />
+                      <span className="text-bronze-500">shared directly.</span>
+                    </h2>
+                    <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-700 sm:text-base">
+                      Rental homes, floors and commercial spaces turn over quickly, so
+                      we send them to people who ask rather than publishing them here.
+                      Tell us your locality, budget and configuration and our team
+                      replies with shortlists the same working day.
+                    </p>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      <PillButton href="/rent">Share your requirement</PillButton>
+                      <PillButton href="/buy" variant="outline">
+                        Or browse homes for sale
+                      </PillButton>
+                    </div>
+                  </div>
+                </Reveal>
+              ) : results.length > 0 ? (
+                <>
+                  <div className="mb-6">
+                    <ResultCount
+                      count={results.length}
+                      noun="match"
+                      plural="matches"
+                      suffix={<> found</>}
+                    />
+                  </div>
+                  <ProjectGrid projects={results} />
+                </>
+              ) : (
+                <EmptyInventory
+                  title="No projects match that search"
+                  body="Try a different locality or configuration, or tell us what you are after and we will send options as they open."
+                  primaryHref={clearHref}
+                  primaryLabel="Clear filters"
+                />
+              )}
             </div>
-          ) : results.length > 0 ? (
-            <ProjectGrid projects={results} />
-          ) : (
-            <EmptyInventory
-              title="No projects match that search"
-              body="Try a different locality or configuration, or tell us what you are after and we will send options as they open."
-              primaryHref={clearHref}
-              primaryLabel="Clear filters"
-            />
-          )}
+          </div>
         </section>
       </main>
       <Footer />

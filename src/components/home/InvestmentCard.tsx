@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Project } from "@/data/types";
 import { priceRangeLabel, projectHref } from "@/lib/format";
 import { CardCarousel } from "./CardCarousel";
@@ -7,10 +8,10 @@ export function InvestmentCard({ project }: { project: Project }) {
   const href = projectHref(project.name);
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:flex-row">
-      {/* Left/Top Image Carousel */}
-      <div className="relative z-20 aspect-[16/10] w-full shrink-0 bg-navy-50 sm:aspect-auto sm:w-[42%]">
-        <div className="relative h-full w-full min-h-[220px]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink-800/10 bg-white shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover sm:flex-row">
+      {/* Left/top image carousel */}
+      <div className="relative z-20 m-2 aspect-[16/10] shrink-0 overflow-hidden rounded-[1.5rem] bg-cream-200 sm:aspect-auto sm:min-h-[220px] sm:w-[42%]">
+        <div className="relative h-full min-h-[220px] w-full">
           <CardCarousel
             images={project.images.slice(0, 3)}
             alt={`${project.name}, ${project.locality}`}
@@ -18,77 +19,74 @@ export function InvestmentCard({ project }: { project: Project }) {
           />
         </div>
 
-        {/* Investment badge */}
-        <span className="pointer-events-none absolute left-3 top-3 z-30 rounded-full bg-brand-500 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/45 via-ink-950/0 to-ink-950/10"
+        />
+
+        <span className="pointer-events-none absolute left-3 top-3 z-30 rounded-full bg-bronze-500 px-3.5 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-white shadow-sm">
           High ROI
         </span>
       </div>
 
-      {/* Right/Bottom Content */}
-      <div className="flex flex-1 flex-col justify-between p-5">
+      {/* Right/bottom content */}
+      <div className="flex flex-1 flex-col justify-between gap-5 px-6 pb-6 pt-3 sm:py-6 sm:pl-4">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-600">
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-3.5 shrink-0">
-                <path
-                  d="M10 18s6-5.5 6-9.5A6 6 0 0 0 4 8.5C4 12.5 10 18 10 18Z"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                />
-                <circle cx="10" cy="8.5" r="2" stroke="currentColor" strokeWidth="1.75" />
-              </svg>
+            <span className="flex min-w-0 items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-bronze-600">
+              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">{project.locality}</span>
             </span>
 
-            {project.badge && (
-              <span className="rounded-full bg-navy-50 px-2.5 py-0.5 text-[11px] font-semibold text-navy-700">
+            {project.badge ? (
+              <span className="shrink-0 rounded-full bg-cream-200 px-3 py-1 text-[0.68rem] font-semibold text-ink-700">
                 {project.badge}
               </span>
-            )}
+            ) : null}
           </div>
 
           <h3
-            className="mt-2 text-lg font-bold text-navy-950 transition-colors group-hover:text-brand-600 line-clamp-1"
+            className="mt-3 line-clamp-1 font-head text-xl font-bold leading-tight tracking-tight text-ink-950 transition-colors duration-300 group-hover:text-bronze-600"
             title={project.name}
           >
             {project.name}
           </h3>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-navy-600">
-            <span className="font-semibold text-navy-800">{project.bhks.join(", ")}</span>
-            <span className="text-navy-300">•</span>
-            <span className="text-emerald-700 font-medium">Ready for Investment</span>
-          </div>
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Configurations">
+            {project.bhks.map((bhk) => (
+              <li
+                key={bhk}
+                className="rounded-full border border-ink-800/15 px-3 py-1 text-xs font-semibold text-ink-700"
+              >
+                {bhk}
+              </li>
+            ))}
+            <li className="rounded-full bg-cream-200 px-3 py-1 text-xs font-semibold text-ink-700">
+              Ready for investment
+            </li>
+          </ul>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-navy-100/80 pt-4">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-navy-400">
-              Price Range
+        <div className="flex items-end justify-between gap-4 border-t border-ink-800/10 pt-4">
+          <div className="min-w-0">
+            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink-500">
+              Price range
             </p>
-            <p className="text-base font-extrabold text-navy-950 sm:text-lg">
+            <p className="mt-1 font-head text-lg font-extrabold tracking-tight text-ink-950 sm:text-xl">
               {priceRangeLabel(project.priceMin, project.priceMax)}
             </p>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 transition-all group-hover:gap-2.5">
-            <span>Details</span>
-            <svg viewBox="0 0 16 16" fill="none" className="size-3.5">
-              <path
-                d="M3 8h10M9 4l4 4-4 4"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cream-200 text-ink-900 transition-all duration-500 group-hover:rotate-45 group-hover:bg-bronze-500 group-hover:text-white">
+            <ArrowUpRight className="size-5" aria-hidden="true" />
+            <span className="sr-only">Details</span>
           </span>
         </div>
       </div>
 
       <Link
         href={href}
-        className="absolute inset-0 z-10"
+        className="absolute inset-0 z-10 rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-500"
         aria-label={`View details for ${project.name}, ${project.locality}`}
       />
     </article>

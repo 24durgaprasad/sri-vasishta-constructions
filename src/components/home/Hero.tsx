@@ -1,230 +1,212 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { localities } from "@/data/localities";
+import { ShieldCheck } from "lucide-react";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { SiteNav } from "@/components/layout/SiteNav";
+import { PillButton } from "@/components/ui/PillButton";
+import { HeroSearch } from "./HeroSearch";
+import { site } from "@/data/site";
+
+const SHOULDER = 280; // width of the logo / CTA shoulders in the notch
+const NOTCH_T = 64; // height of the header zone
+const RADIUS = 32; // frame corner radius
+const CONCAVE = 28; // inverse corner where shoulder meets the tab
+const TAB_R = 24; // tab top corner radius
+
+function notchPath(w: number, h: number) {
+  const a = SHOULDER;
+  const b = w - SHOULDER;
+  return (
+    `M0 ${NOTCH_T + RADIUS}` +
+    `A${RADIUS} ${RADIUS} 0 0 1 ${RADIUS} ${NOTCH_T}` +
+    `H${a - CONCAVE}` +
+    `A${CONCAVE} ${CONCAVE} 0 0 0 ${a} ${NOTCH_T - CONCAVE}` +
+    `V${TAB_R}` +
+    `A${TAB_R} ${TAB_R} 0 0 1 ${a + TAB_R} 0` +
+    `H${b - TAB_R}` +
+    `A${TAB_R} ${TAB_R} 0 0 1 ${b} ${TAB_R}` +
+    `V${NOTCH_T - CONCAVE}` +
+    `A${CONCAVE} ${CONCAVE} 0 0 0 ${b + CONCAVE} ${NOTCH_T}` +
+    `H${w - RADIUS}` +
+    `A${RADIUS} ${RADIUS} 0 0 1 ${w} ${NOTCH_T + RADIUS}` +
+    `V${h - RADIUS}` +
+    `A${RADIUS} ${RADIUS} 0 0 1 ${w - RADIUS} ${h}` +
+    `H${RADIUS}` +
+    `A${RADIUS} ${RADIUS} 0 0 1 0 ${h - RADIUS}Z`
+  );
+}
 
 export function Hero() {
-  const router = useRouter();
-  const [tab, setTab] = useState<"buy" | "rent" | "plots">("buy");
-  const [keyword, setKeyword] = useState("");
-  const [selectedLocality, setSelectedLocality] = useState("");
-  const [propertyType, setPropertyType] = useState("");
-  const [budget, setBudget] = useState("");
+  const root = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
+  // Cut the nav "tab" out of the frame on large screens.
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const apply = () => {
+      const { width, height } = el.getBoundingClientRect();
+      el.style.clipPath = width >= 960 ? `path('${notchPath(width, height)}')` : "";
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
-    params.set("intent", tab === "rent" ? "rent" : tab === "plots" ? "plots" : "buy");
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-    if (keyword.trim()) {
-      params.set("q", keyword.trim());
-    } else if (selectedLocality) {
-      params.set("q", selectedLocality);
-    }
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // ── Intro ──
+        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+        tl.fromTo(
+          "[data-hero-img]",
+          { scale: 1.14 },
+          { scale: 1, duration: 2.2, ease: "power3.out" },
+          0,
+        )
+          .fromTo("[data-hero-eyebrow]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 1 }, 0.35)
+          .fromTo(
+            "[data-hero-line]",
+            { yPercent: 115, opacity: 1 },
+            { yPercent: 0, duration: 1.3, stagger: 0.14 },
+            0.45,
+          )
+          .fromTo("[data-hero-sub]", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1.1 }, 0.95)
+          .fromTo("[data-hero-cta]", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1.1 }, 1.1)
+          .fromTo("[data-hero-chip]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1 }, 1.3)
+          .fromTo("[data-hero-dock]", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.3 }, 1.2)
+          .fromTo("nav[data-intro]", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1 }, 0.9);
 
-    if (propertyType) {
-      params.append("chip", propertyType);
-    }
+        // ── Scroll: the photo drifts, the copy lifts away ──
+        gsap.to("[data-hero-img]", {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+        gsap.to("[data-hero-copy]", {
+          yPercent: -18,
+          opacity: 0.0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "70% top",
+            scrub: true,
+          },
+        });
+      });
 
-    if (budget) {
-      params.append("chip", budget);
-    }
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
-    router.push(`/search?${params.toString()}`);
-  };
+  // Pinned sections below need fresh measurements once the photo has loaded.
+  useEffect(() => {
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950">
-      {/* Background Architectural Photo */}
-      <Image
-        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=75"
-        alt="Sri Vasishta Constructions Luxury Real Estate"
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-center"
-      />
-      {/* Refined gradient overlay that allows architectural image to shine */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/45" />
+    <section ref={root} className="relative bg-cream-100 px-3 pb-6 pt-3 sm:px-5 sm:pt-5">
+      <SiteNav />
 
-      <div className="shell pt-36 pb-20 lg:pt-44 lg:pb-28">
-        <div className="max-w-3xl">
-          {/* Clean, authentic badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/95 backdrop-blur-md">
-            <span className="size-2 rounded-full bg-brand-400" />
-            <span>RERA Registered AP00005123</span>
-            <span className="text-white/40">•</span>
-            <span className="text-brand-300">Visakhapatnam</span>
-          </div>
+      <div
+        ref={frame}
+        className="relative h-[calc(100svh-6.5rem)] min-h-[600px] overflow-hidden rounded-[2rem] bg-cream-200 lg:h-[calc(100svh-2.5rem)] lg:min-h-[640px] lg:max-h-[960px]"
+      >
+        <div data-hero-img className="absolute inset-0 will-change-transform">
+          <Image
+            src="/images/home/hero.jpg"
+            alt="A modern luxury villa with an infinity pool overlooking the coastline at sunset"
+            fill
+            priority
+            sizes="(max-width: 1200px) 100vw, 150vw"
+            quality={95}
+            className="object-cover object-[72%_50%]"
+          />
+        </div>
 
-          {/* Main Headline */}
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Find The Perfect Home That{" "}
-            <span className="text-brand-400">Fits Your Life</span>
-          </h1>
+        {/* Soft shading keeps white copy and nav legible over the photo */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/55 via-ink-950/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/35 to-transparent" />
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-navy-200 sm:text-lg">
-            Over 12+ years developing gated residential communities, sea-view apartments, luxury villas, approved plots and commercial spaces across Visakhapatnam.
-          </p>
-
-          {/* Action buttons */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#top-picks-heading"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 text-sm font-bold text-navy-950 shadow-lg shadow-brand-500/25 transition hover:bg-brand-400"
+        {/* Copy */}
+        <div
+          data-hero-copy
+          className="absolute inset-0 flex items-center px-6 pb-16 pt-16 sm:px-10 lg:pl-[8%] lg:pt-24"
+        >
+          <div className="max-w-[40rem]">
+            <p
+              data-hero-eyebrow
+              data-intro
+              className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/85"
             >
-              <span>Explore Projects</span>
-              <svg viewBox="0 0 20 20" fill="none" className="size-4">
-                <path
-                  d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
+              More than properties
+              <span aria-hidden="true" className="h-px w-16 bg-white/50 sm:w-24" />
+            </p>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20 hover:border-white/50"
+            <h1 className="mt-5 font-head text-[clamp(2.7rem,6.2vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+              <span className="block overflow-hidden pb-[0.1em]">
+                <span data-hero-line data-intro className="block text-white">
+                  Find a Place
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-[0.12em]">
+                <span data-hero-line data-intro className="block text-bronze-300">
+                  to Call Home
+                </span>
+              </span>
+            </h1>
+
+            <p
+              data-hero-sub
+              data-intro
+              className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-white/90 sm:text-base"
             >
-              Book Site Visit
-            </Link>
+              Discover RERA-approved homes, premium locations and a lifestyle you deserve across
+              Visakhapatnam.
+            </p>
+
+            <div data-hero-cta data-intro className="mt-8">
+              <PillButton href="/projects" size="lg">
+                Explore Projects
+              </PillButton>
+            </div>
           </div>
         </div>
 
-        {/* EstateLoft Floating Multi-Field Search Console */}
-        <div className="mt-14 rounded-2xl bg-white p-5 shadow-2xl sm:p-7 border border-navy-100/60">
-          {/* Mode Tabs */}
-          <div className="mb-5 flex items-center gap-2 border-b border-navy-100 pb-4">
-            <button
-              type="button"
-              onClick={() => setTab("buy")}
-              className={`rounded-full px-5 py-2 text-xs font-bold transition-all sm:text-sm ${
-                tab === "buy"
-                  ? "bg-navy-950 text-white shadow-xs"
-                  : "bg-navy-50 text-navy-700 hover:bg-navy-100"
-              }`}
-            >
-              For Sale
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("rent")}
-              className={`rounded-full px-5 py-2 text-xs font-bold transition-all sm:text-sm ${
-                tab === "rent"
-                  ? "bg-navy-950 text-white shadow-xs"
-                  : "bg-navy-50 text-navy-700 hover:bg-navy-100"
-              }`}
-            >
-              For Rent
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("plots")}
-              className={`rounded-full px-5 py-2 text-xs font-bold transition-all sm:text-sm ${
-                tab === "plots"
-                  ? "bg-navy-950 text-white shadow-xs"
-                  : "bg-navy-50 text-navy-700 hover:bg-navy-100"
-              }`}
-            >
-              Plots &amp; Commercial
-            </button>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSearch} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
-            {/* Field 1: Keyword */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1.5">
-                Keyword / Project
-              </label>
-              <input
-                type="text"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="e.g. Grandeur, Skyline..."
-                className="w-full rounded-xl border border-navy-200 bg-slate-50/60 px-3.5 py-3 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-              />
-            </div>
-
-            {/* Field 2: Location */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1.5">
-                Location
-              </label>
-              <select
-                value={selectedLocality}
-                onChange={(e) => setSelectedLocality(e.target.value)}
-                className="w-full rounded-xl border border-navy-200 bg-slate-50/60 px-3.5 py-3 text-sm text-navy-900 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-              >
-                <option value="">All Locations in Vizag</option>
-                {localities.map((loc) => (
-                  <option key={loc.id} value={loc.name}>
-                    {loc.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Field 3: Property Type */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1.5">
-                Property Type
-              </label>
-              <select
-                value={propertyType}
-                onChange={(e) => setPropertyType(e.target.value)}
-                className="w-full rounded-xl border border-navy-200 bg-slate-50/60 px-3.5 py-3 text-sm text-navy-900 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-              >
-                <option value="">All Property Types</option>
-                <option value="2 BHK">2 BHK Apartments</option>
-                <option value="3 BHK">3 BHK Apartments</option>
-                <option value="4 BHK+">4 BHK+ Luxury Homes</option>
-                <option value="Ready to move">Ready to Move</option>
-                <option value="Under construction">Under Construction</option>
-                <option value="Residential plot">Approved Plots</option>
-              </select>
-            </div>
-
-            {/* Field 4: Budget Range */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1.5">
-                Budget
-              </label>
-              <select
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-                className="w-full rounded-xl border border-navy-200 bg-slate-50/60 px-3.5 py-3 text-sm text-navy-900 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-              >
-                <option value="">Any Budget</option>
-                <option value="Under ₹1 Cr">Under ₹1 Crore</option>
-                <option value="₹1 Cr - ₹1.5 Cr">₹1 Cr - ₹1.5 Cr</option>
-                <option value="₹1.5 Cr - ₹2.5 Cr">₹1.5 Cr - ₹2.5 Cr</option>
-                <option value="Above ₹2.5 Cr">Above ₹2.5 Cr</option>
-              </select>
-            </div>
-
-            {/* Submit Button */}
-            <div>
-              <button
-                type="submit"
-                className="w-full inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 font-bold text-navy-950 transition-all hover:bg-brand-400 hover:shadow-md focus:outline-none"
-              >
-                <svg viewBox="0 0 20 20" fill="none" className="size-4 shrink-0">
-                  <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="2" />
-                  <path d="m14 14 3.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-                <span>Find Property</span>
-              </button>
-            </div>
-          </form>
+        {/* Trust chip */}
+        <div
+          data-hero-chip
+          data-intro
+          className="absolute bottom-24 right-8 hidden items-center gap-3 rounded-full border border-white/40 bg-white/25 py-2 pl-2 pr-5 text-cream-50 shadow-lg backdrop-blur-md lg:flex"
+        >
+          <span className="grid size-9 place-items-center rounded-full bg-cream-50 text-ink-800">
+            <ShieldCheck className="size-4" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-cream-100/80">
+              RERA registered
+            </span>
+            <span className="block text-sm font-semibold">{site.rera}</span>
+          </span>
         </div>
+      </div>
+
+      <div data-hero-dock data-intro className="relative z-30 -mt-12 px-1 sm:px-4">
+        <HeroSearch />
       </div>
     </section>
   );
