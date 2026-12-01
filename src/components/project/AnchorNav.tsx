@@ -84,7 +84,7 @@ export function AnchorNav({ sections }: { sections: AnchorSection[] }) {
       aria-label="Project page sections"
       className="pointer-events-none sticky top-[5.25rem] z-30 px-3 py-3 sm:px-5"
     >
-      <div className="pointer-events-auto relative mx-auto max-w-[1100px] overflow-hidden rounded-full border border-ink-800/10 bg-white/85 shadow-[0_10px_40px_-14px_rgba(28,25,23,0.3)] backdrop-blur-xl">
+      <div className="pointer-events-auto relative mx-auto max-w-[68.75rem] overflow-hidden rounded-full border border-ink-800/10 bg-white/85 shadow-[0_10px_40px_-14px_rgba(28,25,23,0.3)] backdrop-blur-xl">
         <ul
           ref={list}
           className="no-scrollbar flex snap-x items-center gap-1 overflow-x-auto px-2 py-1.5"

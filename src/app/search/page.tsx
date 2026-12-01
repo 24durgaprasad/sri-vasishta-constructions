@@ -93,7 +93,7 @@ export default async function SearchPage({ searchParams }: SearchParams) {
         </PageHero>
 
         <section className="bg-white pb-20 pt-8 lg:pb-32 lg:pt-12">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <ListingToolbar>
               <ListingFilters
                 label="Search intent"

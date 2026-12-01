@@ -161,7 +161,7 @@ export default async function PartnerPage({
         </PageHero>
 
         <section className="bg-white py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <Reveal className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
               <div>
                 <Eyebrow>How it works</Eyebrow>
@@ -204,7 +204,7 @@ export default async function PartnerPage({
         </section>
 
         <section aria-labelledby="partner-list-heading" className="bg-cream-200 py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <Reveal>
               <Eyebrow>{page.slug === "banks" ? "Lending partners" : "Interior partners"}</Eyebrow>
               <h2
@@ -252,7 +252,7 @@ export default async function PartnerPage({
         </section>
 
         <section className="bg-white px-3 py-3 sm:px-5 sm:py-5">
-          <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-16 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
+          <div className="relative mx-auto max-w-[87.5rem] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-16 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-bronze-500/25 blur-3xl"

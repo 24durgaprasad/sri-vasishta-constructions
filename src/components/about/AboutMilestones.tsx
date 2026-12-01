@@ -54,7 +54,7 @@ export function AboutMilestones({ items }: { items: Milestone[] }) {
 
   return (
     <section ref={root} aria-labelledby="road-heading" className="bg-white py-20 lg:py-32">
-      <div className="mx-auto grid max-w-[1400px] gap-14 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+      <div className="mx-auto grid max-w-[87.5rem] gap-14 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Our journey</Eyebrow>
           <h2

@@ -55,7 +55,7 @@ export function ToolShell({ slug, title, description, children, notes }: Props) 
       </PageHero>
 
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto grid max-w-[1400px] gap-10 px-6 sm:px-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+        <div className="mx-auto grid max-w-[87.5rem] gap-10 px-6 sm:px-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
           <Reveal y={36}>{children}</Reveal>
 
           <aside aria-label="About this calculator" className="lg:sticky lg:top-28 lg:self-start">

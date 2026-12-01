@@ -109,8 +109,8 @@ export function Localities({ projects }: { projects?: Project[] }) {
 
   return (
     <section ref={root} aria-labelledby="localities-heading" className="bg-cream-200">
-      <div ref={pin} className="flex min-h-screen flex-col justify-center gap-10 overflow-hidden py-20 lg:py-0">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-6 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-[8vw]">
+      <div ref={pin} className="flex min-h-screen flex-col justify-center gap-10 overflow-hidden py-20 lg:pb-4 lg:pt-20">
+        <div className="mx-auto flex w-full max-w-[87.5rem] flex-col gap-6 px-6 sm:px-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow>Prime neighbourhoods</Eyebrow>
             <h2
@@ -136,13 +136,13 @@ export function Localities({ projects }: { projects?: Project[] }) {
         <div ref={scroller} className="no-scrollbar overflow-x-auto overscroll-x-contain">
           <ul
             ref={track}
-            className="flex w-max snap-x snap-mandatory gap-5 px-6 sm:px-10 lg:snap-none lg:gap-7 lg:px-[8vw]"
+            className="flex w-max snap-x snap-mandatory gap-5 px-6 sm:px-10 lg:snap-none lg:gap-7 lg:px-[max(2.5rem,calc((100vw-87.5rem)/2+2.5rem))]"
           >
             {items.map((l, i) => (
               <li key={l.id} className="snap-center">
                 <Link
                   href={`/search?q=${encodeURIComponent(l.name)}`}
-                  className="group relative block h-[52vh] min-h-[380px] w-[78vw] max-w-[440px] overflow-hidden rounded-[2rem] bg-ink-800 lg:h-[54vh] lg:w-[min(30vw,460px)]"
+                  className="group relative block h-[52vh] min-h-[23.75rem] w-[78vw] max-w-[27.5rem] overflow-hidden rounded-[2rem] bg-ink-800 lg:h-[min(54vh,calc(100svh-22rem))] lg:min-h-[17rem] lg:w-[min(30vw,28.75rem)]"
                 >
                   <div data-loc-img className="absolute inset-0 transition-transform duration-[1200ms] ease-out group-hover:scale-110">
                     <Image
@@ -180,7 +180,7 @@ export function Localities({ projects }: { projects?: Project[] }) {
             <li className="snap-center">
               <Link
                 href="/search"
-                className="group flex h-[52vh] min-h-[380px] w-[78vw] max-w-[440px] flex-col items-start justify-between rounded-[2rem] border border-ink-800/15 bg-cream-100 p-8 transition-colors hover:bg-bronze-500 hover:text-white lg:h-[54vh] lg:w-[min(24vw,380px)]"
+                className="group flex h-[52vh] min-h-[23.75rem] w-[78vw] max-w-[27.5rem] flex-col items-start justify-between rounded-[2rem] border border-ink-800/15 bg-cream-100 p-8 transition-colors hover:bg-bronze-500 hover:text-white lg:h-[min(54vh,calc(100svh-22rem))] lg:min-h-[17rem] lg:w-[min(24vw,23.75rem)]"
               >
                 <span className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] opacity-60">
                   And more

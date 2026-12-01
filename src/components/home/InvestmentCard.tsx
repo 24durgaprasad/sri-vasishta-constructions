@@ -10,8 +10,8 @@ export function InvestmentCard({ project }: { project: Project }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink-800/10 bg-white shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover sm:flex-row">
       {/* Left/top image carousel */}
-      <div className="relative z-20 m-2 aspect-[16/10] shrink-0 overflow-hidden rounded-[1.5rem] bg-cream-200 sm:aspect-auto sm:min-h-[220px] sm:w-[42%]">
-        <div className="relative h-full min-h-[220px] w-full">
+      <div className="relative z-20 m-2 aspect-[16/10] shrink-0 overflow-hidden rounded-[1.5rem] bg-cream-200 sm:aspect-auto sm:min-h-[13.75rem] sm:w-[42%]">
+        <div className="relative h-full min-h-[13.75rem] w-full">
           <CardCarousel
             images={project.images.slice(0, 3)}
             alt={`${project.name}, ${project.locality}`}

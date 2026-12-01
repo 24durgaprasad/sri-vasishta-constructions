@@ -60,7 +60,7 @@ export function EnquiryForm({ project }: { project: Project }) {
   };
 
   return (
-    <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-14 text-white sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
+    <div className="mx-auto max-w-[87.5rem] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-14 text-white sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Reveal>
           <Eyebrow tone="light">Enquire now</Eyebrow>

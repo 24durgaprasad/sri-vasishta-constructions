@@ -37,7 +37,7 @@ export function CategoryTiles({
             key={category.id}
             href={category.href}
             className={cn(
-              "group relative isolate flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink-800 p-6 sm:min-h-[360px] sm:p-7",
+              "group relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink-800 p-6 sm:min-h-[22.5rem] sm:p-7",
               "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze-500",
               span,
               lonely && "sm:max-lg:col-span-2",

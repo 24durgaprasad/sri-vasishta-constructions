@@ -43,7 +43,7 @@ export function AboutValues({ items }: { items: { title: string; body: string }[
 
   return (
     <section ref={root} aria-labelledby="values-heading" className="bg-cream-200 py-20 lg:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
         <div className="max-w-3xl">
           <div data-head>
             <Eyebrow>What we hold ourselves to</Eyebrow>

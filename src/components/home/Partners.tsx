@@ -25,7 +25,7 @@ function Row({ partners, dir, label }: { partners: Partner[]; dir: "left" | "rig
                   alt={i < partners.length ? p.name : ""}
                   width={160}
                   height={40}
-                  className="h-9 w-auto max-w-[150px] object-contain"
+                  className="h-9 w-auto max-w-[9.375rem] object-contain"
                 />
               ) : (
                 <span className="text-xs font-semibold uppercase tracking-wide text-ink-700">{p.name}</span>

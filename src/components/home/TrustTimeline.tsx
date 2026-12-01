@@ -80,7 +80,7 @@ export function TrustTimeline({ image }: { image?: string }) {
       aria-labelledby="trust-heading"
       className="bg-cream-100 py-24 lg:py-40"
     >
-      <div className="mx-auto grid max-w-[1400px] gap-16 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+      <div className="mx-auto grid max-w-[87.5rem] gap-16 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Why Sri Vasishta</Eyebrow>
           <h2

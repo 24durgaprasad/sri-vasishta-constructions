@@ -15,10 +15,12 @@ const RADIUS = 32; // frame corner radius
 const CONCAVE = 28; // inverse corner where shoulder meets the tab
 const TAB_R = 24; // tab top corner radius
 
-function notchPath(w: number, h: number) {
+function notchPath(width: number, height: number, k: number) {
+  const w = width / k;
+  const h = height / k;
   const a = SHOULDER;
   const b = w - SHOULDER;
-  return (
+  const d =
     `M0 ${NOTCH_T + RADIUS}` +
     `A${RADIUS} ${RADIUS} 0 0 1 ${RADIUS} ${NOTCH_T}` +
     `H${a - CONCAVE}` +
@@ -34,8 +36,13 @@ function notchPath(w: number, h: number) {
     `V${h - RADIUS}` +
     `A${RADIUS} ${RADIUS} 0 0 1 ${w - RADIUS} ${h}` +
     `H${RADIUS}` +
-    `A${RADIUS} ${RADIUS} 0 0 1 0 ${h - RADIUS}Z`
-  );
+    `A${RADIUS} ${RADIUS} 0 0 1 0 ${h - RADIUS}Z`;
+  // Scale lengths only; arc flags (0 0 1 / 0 0 0) must stay as they are.
+  return d.replace(/([MHVA])([^MHVAZ]+)/g, (_, cmd: string, args: string) => {
+    const n = args.trim().split(/\s+/).map(Number);
+    const scaled = n.map((v, i) => (cmd === "A" && i >= 2 && i <= 4 ? v : v * k));
+    return cmd + scaled.join(" ");
+  });
 }
 
 export function Hero() {
@@ -48,7 +55,9 @@ export function Hero() {
     if (!el) return;
     const apply = () => {
       const { width, height } = el.getBoundingClientRect();
-      el.style.clipPath = width >= 960 ? `path('${notchPath(width, height)}')` : "";
+      // The notch is drawn in 16px units, then scaled to match the root font size.
+      const k = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+      el.style.clipPath = width >= 960 ? `path('${notchPath(width, height, k)}')` : "";
     };
     apply();
     const ro = new ResizeObserver(apply);
@@ -123,7 +132,7 @@ export function Hero() {
 
       <div
         ref={frame}
-        className="relative h-[calc(100svh-6.5rem)] min-h-[600px] overflow-hidden rounded-[2rem] bg-cream-200 lg:h-[calc(100svh-2.5rem)] lg:min-h-[640px] lg:max-h-[960px]"
+        className="relative h-[calc(100svh-6.5rem)] min-h-[37.5rem] overflow-hidden rounded-[2rem] bg-cream-200 lg:h-[calc(100svh-7.5rem)] lg:min-h-[32rem] lg:max-h-[60rem]"
       >
         <div data-hero-img className="absolute inset-0 will-change-transform">
           <Image
@@ -145,8 +154,9 @@ export function Hero() {
         {/* Copy */}
         <div
           data-hero-copy
-          className="absolute inset-0 flex items-center px-6 pb-16 pt-16 sm:px-10 lg:pl-[8%] lg:pt-24"
+          className="absolute inset-0 flex items-center pb-16 pt-16 lg:pt-20"
         >
+          <div className="mx-auto w-full max-w-[87.5rem] px-6 sm:px-10">
           <div className="max-w-[40rem]">
             <p
               data-hero-eyebrow
@@ -157,7 +167,7 @@ export function Hero() {
               <span aria-hidden="true" className="h-px w-16 bg-white/50 sm:w-24" />
             </p>
 
-            <h1 className="mt-5 font-head text-[clamp(2.7rem,6.2vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+            <h1 className="mt-5 font-head text-[clamp(2.7rem,min(6.2vw,11svh),5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
               <span className="block overflow-hidden pb-[0.1em]">
                 <span data-hero-line data-intro className="block text-white">
                   Find a Place
@@ -185,13 +195,14 @@ export function Hero() {
               </PillButton>
             </div>
           </div>
+          </div>
         </div>
 
         {/* Trust chip */}
         <div
           data-hero-chip
           data-intro
-          className="absolute bottom-24 right-8 hidden items-center gap-3 rounded-full border border-white/40 bg-white/25 py-2 pl-2 pr-5 text-cream-50 shadow-lg backdrop-blur-md lg:flex"
+          className="absolute bottom-20 right-24 hidden items-center gap-3 rounded-full border border-white/40 bg-white/25 py-2 pl-2 pr-5 text-cream-50 shadow-lg backdrop-blur-md lg:flex"
         >
           <span className="grid size-9 place-items-center rounded-full bg-cream-50 text-ink-800">
             <ShieldCheck className="size-4" aria-hidden="true" />

@@ -73,7 +73,7 @@ export function EmiTeaser() {
 
   return (
     <section aria-labelledby="emi-heading" className="bg-cream-100 px-3 pb-6 sm:px-5">
-      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-16 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
+      <div className="mx-auto max-w-[87.5rem] overflow-hidden rounded-[2.5rem] bg-ink-800 px-6 py-16 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-24">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <Eyebrow tone="light">Plan your budget</Eyebrow>

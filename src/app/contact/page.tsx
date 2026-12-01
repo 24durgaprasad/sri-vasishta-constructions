@@ -77,7 +77,7 @@ export default function ContactPage() {
         />
 
         <section className="bg-white py-16 lg:py-24">
-          <div className="mx-auto grid max-w-[1400px] items-start gap-8 px-6 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
+          <div className="mx-auto grid max-w-[87.5rem] items-start gap-8 px-6 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
             <Reveal y={40}>
               <ContactForm
                 topic="contact"

@@ -96,7 +96,7 @@ export default async function PropertiesPage({ searchParams }: SearchParams) {
 
         {locality ? (
           <section className="bg-white pb-20 pt-10 lg:pb-32 lg:pt-14">
-            <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
               <div className="mb-6">
                 <ResultCount
                   count={results.length}
@@ -119,7 +119,7 @@ export default async function PropertiesPage({ searchParams }: SearchParams) {
           </section>
         ) : (
           <section className="bg-white py-20 lg:py-32">
-            <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+            <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
               <Reveal className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <Eyebrow>Property types</Eyebrow>

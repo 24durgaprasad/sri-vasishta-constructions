@@ -74,7 +74,7 @@ export function AboutFacts({ facts }: { facts: Fact[] }) {
 
   return (
     <section ref={root} aria-labelledby="facts-heading" className="bg-white px-3 py-3 sm:px-5 sm:py-5">
-      <div className="relative isolate mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] bg-ink-900 px-6 py-20 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-28">
+      <div className="relative isolate mx-auto max-w-[87.5rem] overflow-hidden rounded-[2.5rem] bg-ink-900 px-6 py-20 text-cream-50 sm:px-12 lg:rounded-[3.5rem] lg:px-20 lg:py-28">
         <div data-facts-bg className="absolute inset-0 -z-20 opacity-[0.14] mix-blend-luminosity">
           <Image src="/images/projects/towers-court.jpg" alt="" fill sizes="100vw" className="object-cover" />
         </div>

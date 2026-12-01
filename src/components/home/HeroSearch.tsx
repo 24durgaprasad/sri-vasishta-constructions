@@ -90,7 +90,7 @@ export function HeroSearch() {
   return (
     <div
       onPointerMove={onMove}
-      className="group/dock relative mx-auto max-w-[1040px] overflow-hidden rounded-[2rem] border border-ink-800/10 bg-cream-50 p-3 shadow-[0_30px_80px_-30px_rgba(36,35,26,0.45)]"
+      className="group/dock relative mx-auto max-w-[65rem] overflow-hidden rounded-[2rem] border border-ink-800/10 bg-cream-50 p-3 shadow-[0_30px_80px_-30px_rgba(36,35,26,0.45)]"
     >
       {/* cursor-following glow */}
       <div

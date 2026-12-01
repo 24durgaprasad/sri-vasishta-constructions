@@ -24,7 +24,8 @@ export function FeaturedStack({ projects }: { projects: Project[] }) {
           const next = cards[i + 1];
           if (!next) return;
           // As the next card slides over, this one recedes.
-          gsap.to(card.firstElementChild, {
+          // Explicit start value: tweening from "none" makes GSAP begin at black.
+          gsap.fromTo(card.firstElementChild, { scale: 1, filter: "brightness(1)" }, {
             scale: 0.92,
             filter: "brightness(0.72)",
             ease: "none",
@@ -70,7 +71,7 @@ export function FeaturedStack({ projects }: { projects: Project[] }) {
       aria-labelledby="featured-heading"
       className="bg-cream-100 py-24 lg:py-36"
     >
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
         <Reveal className="mb-12 flex flex-col gap-6 lg:mb-20 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow>Featured projects</Eyebrow>
@@ -96,7 +97,7 @@ export function FeaturedStack({ projects }: { projects: Project[] }) {
               className="mb-6 lg:sticky lg:mb-[14vh]"
               style={{ top: `calc(5.5rem + ${i * 1.1}rem)` }}
             >
-              <article className="grid origin-top overflow-hidden rounded-[2rem] border border-ink-800/10 bg-cream-50 shadow-[0_30px_80px_-40px_rgba(36,35,26,0.5)] will-change-transform lg:h-[min(72vh,640px)] lg:grid-cols-[1.2fr_1fr] lg:rounded-[2.5rem]">
+              <article className="grid origin-top overflow-hidden rounded-[2rem] border border-ink-800/10 bg-cream-50 shadow-[0_30px_80px_-40px_rgba(36,35,26,0.5)] will-change-transform lg:h-[min(calc(100svh-10rem),40rem)] lg:grid-cols-[1.2fr_1fr] lg:rounded-[2.5rem]">
                 <Link
                   href={projectHref(p.name)}
                   aria-label={`View ${p.name}`}
@@ -118,7 +119,7 @@ export function FeaturedStack({ projects }: { projects: Project[] }) {
                   ) : null}
                 </Link>
 
-                <div className="flex flex-col justify-between gap-8 p-7 sm:p-10 lg:p-12">
+                <div className="flex min-h-0 flex-col justify-between gap-4 p-7 sm:p-10 lg:p-[clamp(1.5rem,4.5vh,3rem)]">
                   <div>
                     <div className="flex items-center justify-between text-ink-500">
                       <span className="font-head text-sm font-semibold">
@@ -149,7 +150,7 @@ export function FeaturedStack({ projects }: { projects: Project[] }) {
                     </ul>
 
                     {p.images.length > 3 ? (
-                      <div className="mt-8 hidden grid-cols-3 gap-3 xl:grid">
+                      <div className="mt-8 hidden grid-cols-3 gap-3 xl:grid [@media(max-height:820px)]:!hidden">
                         {p.images.slice(1, 4).map((src) => (
                           <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                             <Image src={src} alt="" fill sizes="140px" className="object-cover" />

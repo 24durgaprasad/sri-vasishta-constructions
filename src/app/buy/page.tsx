@@ -53,7 +53,7 @@ export default function BuyPage() {
         </PageHero>
 
         <section className="bg-white py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <Eyebrow>Ready to move in and under construction</Eyebrow>
@@ -86,7 +86,7 @@ export default function BuyPage() {
         </section>
 
         <section className="bg-cream-200 py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <Reveal>
               <Eyebrow>The process</Eyebrow>
               <h2 className="mt-5 font-head text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950">

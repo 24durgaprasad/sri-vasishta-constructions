@@ -38,7 +38,7 @@ export function PageHero({
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/85 via-ink-950/55 to-ink-950/20" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-ink-950/50 to-transparent" />
 
-        <div className="mx-auto max-w-[1400px] px-6 pb-12 pt-32 sm:px-10 lg:pb-16 lg:pt-40">
+        <div className="mx-auto max-w-[87.5rem] px-6 pb-12 pt-32 sm:px-10 lg:pb-16 lg:pt-40">
           <nav aria-label="Breadcrumb" className="animate-[fade-up_0.8s_ease-out_both]">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/70">
               <li>

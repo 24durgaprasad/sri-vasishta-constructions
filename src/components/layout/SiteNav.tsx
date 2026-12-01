@@ -133,13 +133,13 @@ export function SiteNav({ mode = "hero" }: { mode?: "hero" | "page" }) {
       {/* ── Hero header (sits over the notched hero frame) ── */}
       {mode === "hero" ? (
       <header className="relative z-40 h-16 lg:absolute lg:left-5 lg:right-5 lg:top-5">
-        <div className="flex h-full items-center justify-between px-1 lg:grid lg:grid-cols-[280px_1fr_280px] lg:px-0">
+        <div className="flex h-full items-center justify-between px-1 lg:grid lg:grid-cols-[17.5rem_1fr_17.5rem] lg:px-0">
           <Link
             href="/"
             aria-label={site.name}
-            className="flex h-full items-center bg-cream-100 pl-2 lg:rounded-br-[28px] lg:pl-6"
+            className="flex h-full items-center bg-cream-100 pl-2 lg:rounded-br-[1.75rem] lg:pl-6"
           >
-            <BrandMark imageClassName="h-11 sm:h-13 max-w-[220px]" />
+            <BrandMark imageClassName="h-11 sm:h-13 max-w-[13.75rem]" />
           </Link>
 
           <nav aria-label="Main" data-intro className="hidden items-center justify-center gap-7 lg:flex">
@@ -148,7 +148,7 @@ export function SiteNav({ mode = "hero" }: { mode?: "hero" | "page" }) {
             ))}
           </nav>
 
-          <div className="hidden h-full items-center justify-end gap-2 bg-cream-100 pr-4 lg:flex lg:rounded-bl-[28px]">
+          <div className="hidden h-full items-center justify-end gap-2 bg-cream-100 pr-4 lg:flex lg:rounded-bl-[1.75rem]">
             <PillButton href="/contact" plain size="md" className="px-6 py-3">
               Contact Us
             </PillButton>
@@ -184,13 +184,13 @@ export function SiteNav({ mode = "hero" }: { mode?: "hero" | "page" }) {
       >
         <div
           className={cn(
-            "flex w-full max-w-[920px] items-center justify-between gap-6 rounded-full border border-ink-800/10",
+            "flex w-full max-w-[57.5rem] items-center justify-between gap-6 rounded-full border border-ink-800/10",
             "bg-cream-50/80 py-2 pl-5 pr-2 shadow-[0_10px_40px_-12px_rgba(36,35,26,0.25)] backdrop-blur-xl",
             floating && "pointer-events-auto",
           )}
         >
           <Link href="/" aria-label={site.name} tabIndex={floating ? 0 : -1}>
-            <BrandMark imageClassName="h-8 sm:h-9 max-w-[150px]" />
+            <BrandMark imageClassName="h-8 sm:h-9 max-w-[9.375rem]" />
           </Link>
           <nav aria-label="Main (floating)" className="hidden items-center gap-6 lg:flex">
             {mainLinks.map((l) => (
@@ -232,7 +232,7 @@ export function SiteNav({ mode = "hero" }: { mode?: "hero" | "page" }) {
         className="fixed inset-0 z-[70] hidden flex-col bg-ink-900 px-6 pb-10 pt-5 text-cream-50 sm:px-10"
       >
         <div className="flex items-center justify-between">
-          <BrandMark tone="light" imageClassName="h-11 sm:h-12 max-w-[200px]" />
+          <BrandMark tone="light" imageClassName="h-11 sm:h-12 max-w-[12.5rem]" />
           <button
             type="button"
             aria-label="Close menu"

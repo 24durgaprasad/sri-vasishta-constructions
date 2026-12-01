@@ -59,7 +59,7 @@ export function GalleryLightbox({ images, alt, initialIndex = 0, onClose }: Prop
       className="fixed inset-0 z-[80] flex animate-[fade-in_0.35s_ease-out_both] flex-col bg-ink-950/95 backdrop-blur-md"
       onClick={onClose}
     >
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-6 py-4 sm:px-10">
+      <div className="mx-auto flex w-full max-w-[87.5rem] items-center justify-between gap-4 px-6 py-4 sm:px-10">
         <p aria-live="polite" className="font-head text-sm font-bold tracking-wide text-white">
           <span className="text-glow">{String(index + 1).padStart(2, "0")}</span>
           <span className="text-white/50"> / {String(total).padStart(2, "0")}</span>

@@ -79,7 +79,7 @@ export function ProjectHero({ project, detail }: Props) {
 
   return (
     <section ref={root} aria-label={`${project.name} overview`} className="bg-white px-3 pb-2 pt-3 sm:px-5">
-      <div className="relative isolate mx-auto flex min-h-[46rem] max-w-[1600px] flex-col overflow-hidden rounded-[2rem] bg-ink-900 lg:min-h-[min(94svh,58rem)] lg:rounded-[2.75rem]">
+      <div className="relative isolate mx-auto flex min-h-[46rem] max-w-[100rem] flex-col overflow-hidden rounded-[2rem] bg-ink-900 lg:min-h-[min(94svh,58rem)] lg:rounded-[2.75rem]">
         <div data-hero-par className="absolute inset-x-0 -inset-y-[12%] -z-10 will-change-transform">
           <div data-hero-img className="absolute inset-0 will-change-transform">
             <Image
@@ -95,7 +95,7 @@ export function ProjectHero({ project, detail }: Props) {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/95 via-ink-950/45 to-ink-950/50" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink-950/70 via-ink-950/10 to-transparent lg:block" />
 
-        <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-10 px-6 pb-7 pt-24 sm:px-10 sm:pb-10 lg:pb-12 lg:pt-28">
+        <div className="relative mx-auto flex w-full max-w-[87.5rem] flex-1 flex-col justify-between gap-10 px-6 pb-7 pt-24 sm:px-10 sm:pb-10 lg:pb-12 lg:pt-28">
           <nav aria-label="Breadcrumb" data-hero-in>
             <ol className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-white/70">
               <li>

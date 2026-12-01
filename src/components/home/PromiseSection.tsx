@@ -43,7 +43,7 @@ export function PromiseSection({ images }: { images: string[] }) {
       {a ? (
         <div
           data-float="1"
-          className="absolute -left-6 top-[14%] hidden aspect-[3/4] w-52 overflow-hidden rounded-[1.75rem] shadow-2xl lg:block xl:left-[4%] xl:w-60"
+          className="absolute left-[max(1rem,calc((100%-60rem)/2-17rem))] top-[14%] hidden aspect-[3/4] w-[min(15rem,calc((100%-60rem)/2-1rem))] overflow-hidden rounded-[1.75rem] shadow-2xl xl:block"
         >
           <Image src={a} alt="" fill sizes="240px" className="object-cover" />
         </div>
@@ -51,13 +51,13 @@ export function PromiseSection({ images }: { images: string[] }) {
       {b ? (
         <div
           data-float="1.6"
-          className="absolute -right-6 bottom-[12%] hidden aspect-square w-56 overflow-hidden rounded-[1.75rem] shadow-2xl lg:block xl:right-[4%] xl:w-64"
+          className="absolute right-[max(1rem,calc((100%-60rem)/2-18rem))] bottom-[12%] hidden aspect-square w-[min(16rem,calc((100%-60rem)/2-1rem))] overflow-hidden rounded-[1.75rem] shadow-2xl xl:block"
         >
           <Image src={b} alt="" fill sizes="260px" className="object-cover" />
         </div>
       ) : null}
 
-      <div className="relative mx-auto max-w-5xl px-6 text-center sm:px-10">
+      <div className="relative mx-auto max-w-[64rem] px-6 text-center sm:px-10">
         <Eyebrow className="justify-center">Our promise</Eyebrow>
         <ScrollWords
           className="mt-8 font-head text-[clamp(1.75rem,4.1vw,3.6rem)] font-semibold leading-[1.18] tracking-[-0.025em] text-ink-900"

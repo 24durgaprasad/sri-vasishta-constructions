@@ -35,7 +35,7 @@ export function ProjectSection({
         className,
       )}
     >
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
         <Reveal y={36}>
           <SectionHeader
             id={`${id}-heading`}

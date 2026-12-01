@@ -46,8 +46,8 @@ function Column({ title, links }: { title: string; links: readonly { label: stri
 export function Footer() {
   return (
     <footer className="bg-cream-100 px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[2.5rem] bg-ink-950 text-cream-300 lg:rounded-[3.5rem]">
-        <div className="mx-auto max-w-[1400px] px-6 pb-8 pt-16 sm:px-12 lg:pt-24">
+      <div className="relative mx-auto max-w-[100rem] overflow-hidden rounded-[2.5rem] bg-ink-950 text-cream-300 lg:rounded-[3.5rem]">
+        <div className="mx-auto max-w-[87.5rem] px-6 pb-8 pt-16 sm:px-12 lg:pt-24">
           <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
             <div>
               <BrandMark tone="light" imageClassName="h-16 w-auto" />

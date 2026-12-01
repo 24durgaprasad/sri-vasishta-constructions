@@ -46,7 +46,7 @@ export function Bento({ projects }: { projects: Project[] }) {
 
   return (
     <section ref={root} aria-labelledby="bento-heading" className="bg-cream-100 pb-24 pt-8 lg:pb-40">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
         <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow>In high demand</Eyebrow>
@@ -66,7 +66,7 @@ export function Bento({ projects }: { projects: Project[] }) {
 
         <div
           data-bento-grid
-          className="grid gap-4 md:h-[min(86vh,720px)] md:grid-cols-4 md:grid-rows-2"
+          className="grid gap-4 md:h-[min(86vh,45rem)] md:grid-cols-4 md:grid-rows-2"
         >
           {items.map((p, i) => (
             <Link
@@ -74,7 +74,7 @@ export function Bento({ projects }: { projects: Project[] }) {
               data-tile
               href={projectHref(p.name)}
               className={cn(
-                "group relative isolate min-h-[260px] overflow-hidden rounded-[2rem] bg-ink-800",
+                "group relative isolate min-h-[16.25rem] overflow-hidden rounded-[2rem] bg-ink-800",
                 spans[i],
               )}
             >

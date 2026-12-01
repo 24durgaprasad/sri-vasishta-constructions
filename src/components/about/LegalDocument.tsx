@@ -23,7 +23,7 @@ export function LegalDocument({
 
   return (
     <section className="bg-white py-16 lg:py-24">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 sm:px-10 lg:grid-cols-[260px_1fr] lg:gap-20">
+      <div className="mx-auto grid max-w-[87.5rem] gap-10 px-6 sm:px-10 lg:grid-cols-[16.25rem_1fr] lg:gap-20">
         <LegalToc items={items} />
 
         <div className="max-w-3xl">

@@ -92,7 +92,7 @@ function PartnerGrid({
                   alt={p.name}
                   width={160}
                   height={40}
-                  className="h-9 w-auto max-w-[140px] object-contain"
+                  className="h-9 w-auto max-w-[8.75rem] object-contain"
                 />
               ) : (
                 <span className="text-center text-xs font-semibold uppercase tracking-wide text-ink-700">
@@ -143,7 +143,7 @@ export default async function AboutPage() {
         </PageHero>
 
         <section aria-labelledby="how-we-work" className="bg-white py-20 lg:py-32">
-          <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+          <div className="mx-auto grid max-w-[87.5rem] items-center gap-14 px-6 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
             <Reveal stagger={0.1} y={36}>
               <Eyebrow>How we work</Eyebrow>
               <h2
@@ -203,7 +203,7 @@ export default async function AboutPage() {
         <AboutFacts facts={facts} />
 
         <section aria-labelledby="about-partners" className="bg-white py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <Reveal className="max-w-3xl">
               <Eyebrow>Our partners</Eyebrow>
               <h2

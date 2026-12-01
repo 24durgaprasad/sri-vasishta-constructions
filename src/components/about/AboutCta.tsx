@@ -49,7 +49,7 @@ export function AboutCta() {
 
   return (
     <section ref={root} aria-labelledby="about-cta-heading" className="bg-white px-3 pb-3 pt-3 sm:px-5">
-      <div className="relative isolate mx-auto flex min-h-[70svh] max-w-[1600px] items-center overflow-hidden rounded-[2.5rem] lg:rounded-[3.5rem]">
+      <div className="relative isolate mx-auto flex min-h-[70svh] max-w-[100rem] items-center overflow-hidden rounded-[2.5rem] lg:rounded-[3.5rem]">
         <div data-cta-img className="absolute inset-0 -z-20">
           <Image
             src="/images/projects/villa-entrance.jpg"
@@ -61,7 +61,7 @@ export function AboutCta() {
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/90 via-ink-900/55 to-ink-900/25" />
 
-        <div className="mx-auto w-full max-w-[1400px] px-6 py-20 text-cream-50 sm:px-12">
+        <div className="mx-auto w-full max-w-[87.5rem] px-6 py-20 text-cream-50 sm:px-12">
           <Eyebrow tone="light" className="text-cream-100">
             Let&apos;s talk
           </Eyebrow>

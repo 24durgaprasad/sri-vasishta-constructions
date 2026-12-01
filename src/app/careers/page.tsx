@@ -61,7 +61,7 @@ export default function CareersPage() {
         </PageHero>
 
         <section aria-labelledby="tracks-heading" className="bg-white py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <Reveal className="max-w-3xl">
               <Eyebrow>Where we hire</Eyebrow>
               <h2
@@ -110,7 +110,7 @@ export default function CareersPage() {
         </section>
 
         <section id="apply" className="scroll-mt-28 bg-cream-200 py-20 lg:py-32">
-          <div className="mx-auto grid max-w-[1400px] items-start gap-10 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div className="mx-auto grid max-w-[87.5rem] items-start gap-10 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-28">
               <Eyebrow>How hiring works</Eyebrow>
               <h2 className="mt-5 font-head text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink-950">

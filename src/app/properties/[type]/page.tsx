@@ -79,7 +79,7 @@ export default async function PropertyTypePage({ params }: Params) {
         </PageHero>
 
         <section className="bg-white pb-20 pt-10 lg:pb-32 lg:pt-14">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             {results.length > 0 ? (
               <>
                 <Reveal className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

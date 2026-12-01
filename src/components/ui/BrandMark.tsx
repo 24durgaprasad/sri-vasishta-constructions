@@ -38,8 +38,8 @@ export function BrandMark({
         priority={priority}
         className={cn(
           isHorizontal
-            ? "h-11 sm:h-12 w-auto max-w-[260px] object-contain"
-            : "h-14 w-auto max-w-[180px] object-contain",
+            ? "h-11 sm:h-12 w-auto max-w-[16.25rem] object-contain"
+            : "h-14 w-auto max-w-[11.25rem] object-contain",
           imageClassName,
         )}
       />

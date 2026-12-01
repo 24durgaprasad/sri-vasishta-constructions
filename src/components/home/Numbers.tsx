@@ -89,7 +89,7 @@ export function Numbers() {
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-900/70 to-ink-900" />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 sm:px-10">
+      <div className="relative mx-auto max-w-[87.5rem] px-6 sm:px-10">
         <Eyebrow tone="light">By the numbers</Eyebrow>
         <h2
           id="numbers-heading"
@@ -102,8 +102,8 @@ export function Numbers() {
 
         <dl className="mt-16 grid gap-px overflow-hidden rounded-[2rem] bg-cream-50/10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} data-num-item className="bg-ink-900/80 p-8 backdrop-blur-sm lg:p-10">
-              <dd className="font-head text-[clamp(2.8rem,5vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em]">
+            <div key={s.label} data-num-item className="bg-ink-900/80 min-w-0 p-8 backdrop-blur-sm lg:p-6 xl:p-10">
+              <dd className="font-head text-[clamp(2.5rem,3.8vw,3.75rem)] font-extrabold leading-none tracking-[-0.04em]">
                 <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
               </dd>
               <dt className="mt-5 text-sm font-semibold text-cream-50">{s.label}</dt>

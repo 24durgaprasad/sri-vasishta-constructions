@@ -41,7 +41,7 @@ export default function RentPage() {
         />
 
         <section className="bg-white py-20 lg:py-32">
-          <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+          <div className="mx-auto max-w-[87.5rem] px-6 sm:px-10">
             <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
               <div>
                 <Reveal>
