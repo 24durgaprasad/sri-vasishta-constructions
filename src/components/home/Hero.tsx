@@ -136,13 +136,13 @@ export function Hero() {
       >
         <div data-hero-img className="absolute inset-0 will-change-transform">
           <Image
-            src="/images/home/hero.jpg"
-            alt="A modern luxury villa with an infinity pool overlooking the coastline at sunset"
+            src="/images/home/hero-golden.jpg"
+            alt="Approved plots and a new building under construction beside a tree-lined road at golden hour"
             fill
             priority
             sizes="(max-width: 1200px) 100vw, 150vw"
             quality={95}
-            className="object-cover object-[72%_50%]"
+            className="object-cover object-[50%_60%]"
           />
         </div>
 
@@ -167,7 +167,7 @@ export function Hero() {
               <span aria-hidden="true" className="h-px w-16 bg-white/50 sm:w-24" />
             </p>
 
-            <h1 className="mt-5 font-head text-[clamp(2.7rem,min(6.2vw,11svh),5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+            <h1 className="mt-5 font-head text-[clamp(2.7rem,min(6.2vw,11svh),5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] [text-shadow:0_2px_24px_rgb(18_17_16/0.45)]">
               <span className="block overflow-hidden pb-[0.1em]">
                 <span data-hero-line data-intro className="block text-white">
                   Find a Place
