@@ -136,18 +136,18 @@ export function Hero() {
       >
         <div data-hero-img className="absolute inset-0 will-change-transform">
           <Image
-            src="/images/home/hero-golden.jpg"
-            alt="Approved plots and a new building under construction beside a tree-lined road at golden hour"
+            src="/images/home/hero-sign.jpg"
+            alt="Sri Vasishta Constructions signboard beside approved plots and a building under construction at golden hour"
             fill
             priority
             sizes="(max-width: 1200px) 100vw, 150vw"
             quality={95}
-            className="object-cover object-[50%_60%]"
+            className="object-cover object-[80%_50%] lg:object-[50%_0%]"
           />
         </div>
 
         {/* Soft shading keeps white copy and nav legible over the photo */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/55 via-ink-950/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-ink-950/55 via-ink-950/15 to-transparent max-lg:bg-ink-950/30 max-lg:bg-none" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/40 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/35 to-transparent" />
 
@@ -157,7 +157,7 @@ export function Hero() {
           className="absolute inset-0 flex items-center pb-16 pt-16 lg:pt-20"
         >
           <div className="mx-auto w-full max-w-[87.5rem] px-6 sm:px-10">
-          <div className="max-w-[40rem]">
+          <div className="max-w-[40rem] lg:-mr-6 lg:ml-auto">
             <p
               data-hero-eyebrow
               data-intro
