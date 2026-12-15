@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { PillButton } from "@/components/ui/PillButton";
@@ -146,73 +145,77 @@ export function Hero() {
           />
         </div>
 
-        {/* Soft shading keeps white copy and nav legible over the photo */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-ink-950/55 via-ink-950/15 to-transparent max-lg:bg-ink-950/30 max-lg:bg-none" />
+        {/* Shading: a dark panel on the right gives the copy one calm, even ground; the signboard stays bright */}
+        <div className="pointer-events-none absolute inset-0 max-lg:bg-ink-950/45 lg:bg-[linear-gradient(to_left,rgb(18_17_16/0.88)_0%,rgb(18_17_16/0.72)_26%,rgb(18_17_16/0.3)_46%,transparent_62%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/40 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/35 to-transparent" />
 
-        {/* Copy */}
-        <div
-          data-hero-copy
-          className="absolute inset-0 flex items-center pb-16 pt-16 lg:pt-20"
-        >
+        {/* Copy: one aligned column on the right, anchored by a fine rule with an orange tick */}
+        <div data-hero-copy className="absolute inset-0 flex items-center pb-24 pt-16 lg:pt-20">
           <div className="mx-auto w-full max-w-[87.5rem] px-6 sm:px-10">
-          <div className="max-w-[40rem] lg:-mr-6 lg:ml-auto">
-            <p
-              data-hero-eyebrow
-              data-intro
-              className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/85"
-            >
-              More than properties
-              <span aria-hidden="true" className="h-px w-16 bg-white/50 sm:w-24" />
-            </p>
+            <div className="relative lg:ml-auto lg:w-[min(33rem,44%)] lg:border-l lg:border-white/20 lg:pl-10">
+              <span
+                aria-hidden="true"
+                className="absolute -left-px top-0 hidden h-16 w-px bg-bronze-400 lg:block"
+              />
+              <p
+                data-hero-eyebrow
+                data-intro
+                className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/85"
+              >
+                More than properties
+                <span aria-hidden="true" className="h-px w-12 bg-white/50 sm:w-16" />
+              </p>
 
-            <h1 className="mt-5 font-head text-[clamp(2.7rem,min(6.2vw,11svh),5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] [text-shadow:0_2px_24px_rgb(18_17_16/0.45)]">
-              <span className="block overflow-hidden pb-[0.1em]">
-                <span data-hero-line data-intro className="block text-white">
-                  Find a Place
+              <h1 className="mt-5 font-head text-[clamp(2.5rem,min(4.4vw,9svh),4.25rem)] font-extrabold leading-[1.04] tracking-[-0.035em]">
+                <span className="block overflow-hidden pb-[0.1em]">
+                  <span data-hero-line data-intro className="block text-white">
+                    Find a Place
+                  </span>
                 </span>
-              </span>
-              <span className="block overflow-hidden pb-[0.12em]">
-                <span data-hero-line data-intro className="block text-bronze-300">
-                  to Call Home
+                <span className="block overflow-hidden pb-[0.12em]">
+                  <span data-hero-line data-intro className="block text-bronze-300">
+                    to Call Home
+                  </span>
                 </span>
-              </span>
-            </h1>
+              </h1>
 
-            <p
-              data-hero-sub
-              data-intro
-              className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-white/90 sm:text-base"
-            >
-              Discover RERA-approved homes, premium locations and a lifestyle you deserve across
-              Visakhapatnam.
-            </p>
+              <p
+                data-hero-sub
+                data-intro
+                className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-white/85 sm:text-base"
+              >
+                Discover RERA-approved homes, premium locations and a lifestyle you deserve across
+                Visakhapatnam.
+              </p>
 
-            <div data-hero-cta data-intro className="mt-8">
-              <PillButton href="/projects" size="lg">
-                Explore Projects
-              </PillButton>
+              <div data-hero-cta data-intro className="mt-8">
+                <PillButton href="/projects" size="lg">
+                  Explore Projects
+                </PillButton>
+              </div>
+
+              {/* Trust strip */}
+              <dl
+                data-hero-chip
+                data-intro
+                className="mt-10 hidden grid-cols-3 gap-6 border-t border-white/15 pt-6 lg:[@media(min-height:801px)]:grid"
+              >
+                {[
+                  ["18+", "Projects"],
+                  ["12+", "Years of trust"],
+                  [site.rera, "RERA registered"],
+                ].map(([value, label]) => (
+                  <div key={label}>
+                    <dd className="font-head text-lg font-bold tracking-tight text-white">{value}</dd>
+                    <dt className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+                      {label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
-          </div>
-        </div>
-
-        {/* Trust chip */}
-        <div
-          data-hero-chip
-          data-intro
-          className="absolute bottom-20 right-24 hidden items-center gap-3 rounded-full border border-white/40 bg-white/25 py-2 pl-2 pr-5 text-cream-50 shadow-lg backdrop-blur-md lg:flex"
-        >
-          <span className="grid size-9 place-items-center rounded-full bg-cream-50 text-ink-800">
-            <ShieldCheck className="size-4" aria-hidden="true" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-cream-100/80">
-              RERA registered
-            </span>
-            <span className="block text-sm font-semibold">{site.rera}</span>
-          </span>
         </div>
       </div>
 
